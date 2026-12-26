@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEXO sito e documentazione</title>
+<meta name="claude:search" content="Sito, download e documentazione di NEXO 0.1.1 Beta, un framework gratuito per server FiveM scritto in C#. Pagina iniziale verde scuro con il logo NEXO gigante e le schermate dell'interfaccia, guide per installare e configurare, riferimento per chi scrive script, storia della prima versione, correzioni e passi verso la 1.0. In italiano e in inglese. Simile ai siti di documentazione di ESX, QBCore e Qbox.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#071511);--ink:light-dark(#0c1f19,#e3efea);--soft:light-dark(#4a5f57,#9db5ac);--line:light-dark(#d3dfda,#1d3a31);--panel:light-dark(#edf5f1,#0c221b);--link:light-dark(#04704f,#4fe0ac);--warn:light-dark(#fff1cc,#3a2d08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--link)}img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid #34d399;outline-offset:3px}
+[hidden]{display:none!important}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.in{max-width:1200px;margin:auto}
+.deep{background:#07201a;color:#e6f5ef}.deep a{color:#6be8bb}
+/* testata */
+header{background:#04110d;color:#e6f5ef;position:relative;z-index:5}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding:8px max(5vw,16px);max-width:none}
+header a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:500}
+header a:hover,header a[aria-current]{color:#34d399}
+header .logo{margin-right:auto}header .lang{border:1px solid #34d399;border-radius:9px;padding:0 14px}header .logo svg{height:20px;width:auto}
+.draft{background:#34d399;color:#04110d;font-size:14px;font-weight:600;padding:7px max(5vw,16px)}.draft a{color:inherit}
+/* apertura */
+.hero{background:linear-gradient(#04110d,#0b3328);color:#e6f5ef;padding:clamp(26px,4vw,52px) max(5vw,16px) 0;overflow:hidden}
+.word svg{width:100%;height:auto;display:block}
+.scale{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-top:12px}.scale b{color:#34d399}
+.open{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px);margin-top:clamp(24px,3.5vw,44px);align-items:start}
+.open h1{font-size:clamp(32px,4.2vw,50px);font-weight:800}
+.open p{font-size:18px;margin-top:18px;color:#c3ddd3}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 40px}
+.go a{min-height:48px;padding:0 22px;border-radius:10px;display:flex;align-items:center;font-weight:700;text-decoration:none;background:#34d399;color:#04110d}
+.go a+a{background:#14503e;color:#fff}
+.shots{position:relative;height:clamp(280px,36vw,450px)}
+.shots img{position:absolute;border-radius:14px;box-shadow:0 20px 50px #0009}
+.shots .a{width:88%;left:0;top:0}.shots .b{width:31%;right:0;top:34px;border-radius:28px}
+.go span{min-height:48px;padding:0 22px;border-radius:10px;display:flex;align-items:center;gap:8px;font-weight:700;border:1px solid #5f8f7e;color:#c3ddd3}
+/* collegamenti esterni: finché manca l'indirizzo sono gialli e non cliccabili */
+a[data-ext] small,.go small{font-size:13px;font-weight:500}
+header a.dc{background:#34d399;color:#04110d;border-radius:9px;padding:0 16px;font-weight:700;flex-direction:column;justify-content:center;align-items:center;line-height:1.15}header a.dc:hover{color:#04110d;background:#6be8bb}
+.go a[data-ext]{gap:8px}
+a[data-ext]:not([href]),header a.dc:not([href]):hover{background:#ffd166;color:#04110d;cursor:not-allowed}
+.join{align-items:center;border-bottom:1px solid #1d3a31;padding-bottom:28px;margin-bottom:32px!important}
+.join p{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.2;font-weight:800;color:#e6f5ef;max-width:22em;text-wrap:balance}
+.join div{display:flex;flex-wrap:wrap;gap:12px}
+footer .join a{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none}
+footer .join a[href]{background:#14503e;color:#fff}footer .join a[href]:first-child{background:#34d399;color:#04110d}footer .join a:not([href]){color:#04110d}
+.video{aspect-ratio:16/9;border-radius:14px;border:2px dashed var(--soft);background:var(--panel);display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;gap:12px}
+.video svg{width:64px;height:64px}.video b{font-size:20px}
+.faq details{border-bottom:1px solid var(--line);max-width:820px}.faq summary{cursor:pointer;font-size:18px;font-weight:600;padding:16px 0;min-height:44px}.faq details p{padding-bottom:6px}
+/* contenuto */
+h2.big{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-bottom:18px}
+.what{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin-top:34px}
+.what h3{font-size:20px;margin-bottom:8px}.what p{margin:0;color:var(--soft)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.pair img{border-radius:14px}
+.mint{background:#34d399;color:#04110d}.mint a{color:#04110d;font-weight:700}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:30px 0}
+.nums b{display:block;font-size:clamp(38px,5vw,64px);line-height:1;font-weight:800;letter-spacing:-.04em}
+table{border-collapse:collapse;width:100%;margin:0 0 1.4em;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{font-weight:700}.nx{color:var(--link);font-weight:700}
+footer{background:#04110d;color:#a9c7bb;padding:40px max(5vw,16px);font-size:15px}footer .in{display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between}
+footer .in:not(.join)>div:first-child{flex:1 1 300px}footer a{color:#e6f5ef;display:block;padding:7px 0}footer svg{height:26px;width:auto;margin-bottom:12px}
+/* documentazione */
+.docs{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,72px);max-width:1200px;margin:auto;padding:36px max(16px,2vw) 80px}
+.side{padding:3px}
+.side input{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--soft);border-radius:9px;background:var(--bg);color:var(--ink)}
+.side strong{display:block;margin:20px 0 4px;font-size:14px;color:var(--soft)}
+.side a{display:block;padding:7px 10px;border-radius:7px;color:inherit;text-decoration:none}
+.side a:hover{background:var(--panel)}.side a[aria-current]{background:#34d399;color:#04110d;font-weight:700}
+article h1{font-size:clamp(32px,4vw,44px);font-weight:800;margin-bottom:16px}
+article>p:first-of-type{font-size:18px;color:var(--soft)}
+article h2{font-size:25px;margin:42px 0 14px}article h3{font-size:18px;margin:26px 0 8px}
+article li{margin-bottom:7px;max-width:68ch}article ul,article ol{padding-left:22px;margin:0 0 1.2em}
+code{font:14px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;background:var(--panel);padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}
+.code{position:relative;margin:0 0 1.4em}.code button{position:absolute;right:8px;top:8px;min-height:36px;padding:0 12px;border:0;border-radius:7px;background:#14503e;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+pre{margin:0;overflow-x:auto;background:#04110d;color:#d6efe5;padding:52px 18px 18px;border-radius:12px}pre code{background:none;padding:0;overflow-wrap:normal}
+.note{background:var(--warn);padding:14px 18px;border-radius:10px;margin:0 0 1.4em}.note p:last-child{margin:0}
+.next{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:48px;padding-top:16px}.next a{padding:10px 0;font-weight:600}
+.steps{list-style:none;padding:0!important}.steps li{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line);max-width:none!important;margin:0!important}.steps b{color:var(--link)}
+@media(max-width:860px){.open,.pair,.docs{grid-template-columns:minmax(0,1fr)}.what{grid-template-columns:1fr 1fr}.nums{grid-template-columns:1fr 1fr}.side details:not([open])~*{display:none}.shots{height:58vw}}
+@media(max-width:600px){header .in{gap:4px 18px}header .dc,header .lang{order:1}header .in::after{content:"";order:1;flex-basis:100%}header a[data-l]{order:2}.go a,.go span{flex:1 1 100%;justify-content:center}.join div,.join a:first-child{width:100%}footer .join a{flex:1 1 40%;justify-content:center}footer .join a:first-child{flex-basis:100%}.what{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:4px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--soft)}}
+.side summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;background:var(--panel);border-radius:9px;padding:0 14px;margin-bottom:12px}
+@media(min-width:861px){.side details{display:none}.side details~*{display:block!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="nexo"><path d="M0 10V0H2.6L5.8 5.6V0H8.2V10H5.6L2.4 4.4V10Z"/><path transform="translate(9.4)" d="M0 10V0H6.8V2.3H2.5V3.9H6.2V6.1H2.5V7.7H6.8V10Z"/><path transform="translate(17.4)" d="M0 10L2.9 5 0 0H2.9L4.4 2.8 5.9 0H8.8L5.9 5 8.8 10H5.9L4.4 7.2 2.9 10Z"/><path transform="translate(27.4)" fill-rule="evenodd" d="M4.8-.1A4.8 5.1 0 1 1 4.8 10.1 4.8 5.1 0 1 1 4.8-.1ZM4.8 2.3A2.3 2.7 0 1 0 4.8 7.7 2.3 2.7 0 1 0 4.8 2.3Z"/></g><clipPath id="parte"><rect x="0" y="-1" width="3.7" height="12"/></clipPath></defs></svg>
+
+<header><nav class="in" aria-label="Principale">
+<a class="logo" id="logo" href="#inizio" aria-label="NEXO, pagina iniziale"><svg viewBox="0 -.2 37 10.4" fill="#34d399"><use href="#nexo"/></svg></a>
+<a data-l="it" data-docs href="#installazione">Documentazione</a><a data-l="it" href="#versione-0-1">Versione 0.1</a><a data-l="it" href="#correzioni">Correzioni</a><a data-l="it" href="#roadmap">Verso la 1.0</a>
+<a data-l="en" data-docs hidden href="#installation">Docs</a><a data-l="en" hidden href="#version-0-1">Version 0.1</a><a data-l="en" hidden href="#fixes">Fixes</a><a data-l="en" hidden href="#roadmap-en">Road to 1.0</a>
+<a class="dc" data-ext="discord">Discord</a>
+<a id="lingua" class="lang" href="#home" lang="en" hreflang="en">English</a></nav></header>
+<div class="draft" data-l="en" lang="en" hidden>NEXO 0.1.1 Beta is out: <a href="#installation">download it and try it on your computer</a></div>
+<div class="draft" data-l="it">NEXO 0.1.1 Beta è online: <a href="#installazione">scaricalo e provalo sul tuo computer</a></div>
+
+<main id="inizio" lang="it">
+<section class="hero"><div class="in">
+<div class="word"><svg viewBox="0 -.2 37 10.4" role="img" aria-label="NEXO"><use href="#nexo" fill="#14503e"/><g clip-path="url(#parte)"><use href="#nexo" fill="#34d399"/></g></svg></div>
+<div class="scale"><b>0.1.1 Beta, siamo qui</b><span>1.0, prima ufficiale</span></div>
+<div class="open"><div>
+<h1>Il framework FiveM gratuito, scritto in italiano</h1>
+<p>Personaggi, soldi, lavori, polizia, case, telefono e cinque modalità PvP in un solo progetto. Parte senza database e il codice è aperto a tutti.</p>
+<div class="go"><a data-ext="zip">Scarica NEXO 0.1.1 Beta</a><a href="#installazione">Come si installa</a><a data-ext="github">Codice su GitHub</a><a data-ext="discord">Entra nel Discord</a></div></div>
+<div class="shots"><img class="a" src="img/modes.webp" width="1720" height="1176" alt="Schermata di scelta delle modalità di NEXO"><img class="b" src="img/phone.webp" width="570" height="1132" alt="Il telefono di NEXO con le sue app"></div>
+</div></div></section>
+
+<section class="band"><div class="in pair"><div><h2 class="big">Il tuo server in 2 minuti</h2><p>Un video breve, dal download al primo ingresso in città. È in arrivo: intanto segui la <a href="#installazione">guida di installazione</a>.</p></div>
+<div class="video"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#34d399"/><path d="M26 20v24l20-12z" fill="#04110d"/></svg><b>Il video va qui</b><span>Ancora da registrare</span></div></div></section>
+
+<section class="band"><div class="in"><h2 class="big">Cosa trovi già nel core</h2>
+<p>Ogni parte si configura con file di testo. Le modalità sono risorse separate: se una non ti serve, la spegni con un cancelletto.</p>
+<div class="what">
+<div><h3>Personaggi e soldi</h3><p>Tre personaggi a testa, creatore dell'aspetto, contanti, banca e un registro di ogni movimento.</p></div>
+<div><h3>Sei lavori</h3><p>Corriere, netturbino, tassista, meccanico, medico e polizia, con gradi, stipendi, cassa e fatture.</p></div>
+<div><h3>Veicoli e garage</h3><p>Concessionario, garage, sequestro e rivendita. Baule e cruscotto restano legati alla targa.</p></div>
+<div><h3>Case e negozi</h3><p>Affitto o acquisto, armadio personale, abbigliamento con prova dal vivo e armerie.</p></div>
+<div><h3>Telefono</h3><p>Messaggi anche a chi è offline, rubrica, notifiche e app aggiunte dai tuoi script.</p></div>
+<div><h3>Cinque modalità PvP</h3><p>Arena, Gungame, Duello, Drift e Gang War, con livelli, classifiche e premi.</p></div>
+</div></div></section>
+
+<section class="band deep"><div class="in pair"><div><h2 class="big">Due città, due modi di giocare</h2>
+<p>Full RP e Semi RP usano gli stessi luoghi con regole diverse. Nel Full RP, se nessun medico arriva in 30 secondi, paghi l'ospedale 100 $ e perdi metà dei contanti e le armi. Nel Semi RP torni in gioco dopo 5 secondi e paghi 25 $.</p><p><a href="#citta">Come funziona l'RP</a></p></div>
+<img src="img/rp.webp" width="1640" height="928" alt="Confronto tra le regole di Full RP e Semi RP"></div></section>
+
+<section class="band mint"><div class="in"><h2 class="big">Provato in automatico, ora tocca al gioco</h2>
+<div class="nums"><div><b>117</b>prove sulle regole</div><div><b>414</b>prove su un server simulato</div><div><b>299</b>prove con script ESX, QBCore e Qbox finti</div><div><b>14</b>prove con un database MariaDB vero</div></div>
+<p>Sono tutte superate. La prima entrata in gioco è del 25 dicembre 2026 e non ha mostrato problemi, solo idee per migliorare. Il collaudo completo in gioco è ancora da fare. <a href="#roadmap">Cosa c'è e cosa manca</a></p></div></section>
+
+<section class="band"><div class="in"><h2 class="big">Accanto a ESX, QBCore e Qbox</h2>
+<p>Gli altri hanno anni di uso reale e una grande comunità. NEXO è appena nato e punta su un avvio più semplice.</p>
+<table class="stack"><thead><tr><th></th><th>ESX</th><th>QBCore</th><th>Qbox</th><th class="nx">NEXO</th></tr></thead><tbody>
+<tr><td>Versione del core</td><td>1.16.3</td><td>1.3.0</td><td>1.24.1</td><td class="nx">0.1.1 Beta</td></tr>
+<tr><td>Linguaggio</td><td>Lua</td><td>Lua</td><td>Lua</td><td class="nx">C#</td></tr>
+<tr><td>Database</td><td>Serve, con oxmysql</td><td>Serve, con oxmysql</td><td>Serve, con oxmysql</td><td class="nx">Facoltativo, solo per script di altri</td></tr>
+<tr><td>Licenza</td><td>GPL-3.0</td><td>GPL-3.0</td><td>GPL-3.0</td><td class="nx">GPL-3.0</td></tr>
+<tr><td>Script pronti</td><td>Molti</td><td>Molti</td><td>I suoi e gran parte di quelli QBCore</td><td class="nx">Ponti per tutti e tre, da provare in gioco</td></tr>
+</tbody></table>
+<p>Dati letti il 25 dicembre 2026 dai repository di <a href="https://github.com/esx-framework/esx_core">ESX</a>, <a href="https://github.com/qbcore-framework/qb-core">QBCore</a> e <a href="https://github.com/Qbox-project/qbx_core">Qbox</a>.</p></div></section>
+
+<section class="band deep"><div class="in pair"><img src="img/inventory.webp" width="1744" height="904" alt="Inventario di NEXO con il dettaglio di un oggetto"><div><h2 class="big">L'obiettivo: il tuo server con un agente IA</h2>
+<p>Scarichi il core, dici all'agente che server vuoi e lui parte da una base già pronta e documentata. La guida per l'agente è già nella cartella: digli di leggere <code style="background:#14503e">AGENTS.md</code>. La chiave del server scrivila tu nel file, mai in chat.</p><p><a href="#roadmap">I passi verso la 1.0</a></p></div></div></section>
+<section class="band faq"><div class="in"><h2 class="big">Domande frequenti</h2>
+<details><summary>NEXO è gratis?</summary><p>Sì. Il core è gratis, con licenza GPL-3.0: puoi usarlo, studiarlo e modificarlo.</p></details>
+<details><summary>Dove si scarica?</summary><p>Da GitHub: <a data-ext="zip">scarica la cartella completa</a> oppure <a data-ext="github">guarda il codice</a>. È una beta: provala sul tuo computer prima di usarla per un server vero.</p></details>
+<details><summary>Cosa serve per provarlo?</summary><p>Un computer Windows, GTA V Legacy, FiveM normale e una chiave gratuita di Cfx.re. I passi sono nella guida di <a href="#installazione">installazione</a>.</p></details>
+<details><summary>Serve un database?</summary><p>No, NEXO salva i dati da solo. Un database MariaDB serve solo per gli script di altri che lo richiedono.</p></details>
+<details><summary>Funzionano gli script per ESX, QBCore e Qbox?</summary><p>Ci sono ponti per tutti e tre, provati con script finti. Con gli script veri, in gioco, vanno ancora provati. Leggi la pagina sulla <a href="#compatibilita">compatibilità</a>.</p></details>
+<details><summary>Devo saper programmare?</summary><p>Per cambiare prezzi, lavori e luoghi bastano file di testo. Per aggiungere funzioni nuove serve uno script. Se ti fai aiutare da un agente IA, la sua guida è il file <code>AGENTS.md</code> nella cartella.</p></details>
+<details><summary>Funziona con FiveM Enhanced?</summary><p>No, per ora solo con FiveM Legacy. Il supporto a Enhanced è previsto dopo la 1.0.</p></details>
+<details><summary>L'interfaccia è anche in inglese?</summary><p>Sì. Con una riga di configurazione tutto il server passa in inglese: interfaccia, messaggi e comandi. In gioco va ancora provato. Le schermate del sito sono in italiano.</p></details>
+</div></section>
+</main>
+
+<main id="home" lang="en" hidden>
+<section class="hero"><div class="in">
+<div class="word"><svg viewBox="0 -.2 37 10.4" role="img" aria-label="NEXO"><use href="#nexo" fill="#14503e"/><g clip-path="url(#parte)"><use href="#nexo" fill="#34d399"/></g></svg></div>
+<div class="scale"><b>0.1.1 Beta, we are here</b><span>1.0, first official release</span></div>
+<div class="open"><div>
+<h1>The free FiveM framework with RP and PvP built in</h1>
+<p>Characters, money, jobs, police, housing, a phone and five PvP modes in a single project. It runs without a database, and the code is open to everyone.</p>
+<div class="go"><a data-ext="zip">Download NEXO 0.1.1 Beta</a><a href="#installation">How to install</a><a data-ext="github">Code on GitHub</a><a data-ext="discord">Join the Discord</a></div></div>
+<div class="shots"><img class="a" src="img/modes.webp" width="1720" height="1176" alt="NEXO game mode selection screen, in Italian"><img class="b" src="img/phone.webp" width="570" height="1132" alt="The NEXO phone and its apps, in Italian"></div>
+</div></div></section>
+
+<section class="band"><div class="in pair"><div><h2 class="big">Your server in 2 minutes</h2><p>A short video, from the download to your first steps in the city. It is on the way: for now, follow the <a href="#installation">installation guide</a>.</p></div>
+<div class="video"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#34d399"/><path d="M26 20v24l20-12z" fill="#04110d"/></svg><b>The video goes here</b><span>Not recorded yet</span></div></div></section>
+
+<section class="band"><div class="in"><h2 class="big">What the core already includes</h2>
+<p>Every part is configured with text files. Game modes are separate resources: if you don't need one, comment out its line.</p>
+<div class="what">
+<div><h3>Characters and money</h3><p>Three characters each, an appearance creator, cash, bank and a log of every transaction.</p></div>
+<div><h3>Six jobs</h3><p>Courier, garbage collector, taxi driver, mechanic, medic and police, with grades, salaries, job funds and invoices.</p></div>
+<div><h3>Vehicles and garages</h3><p>Dealership, garages, impound and resale. Trunk and glovebox stay tied to the plate.</p></div>
+<div><h3>Housing and shops</h3><p>Rent or buy, a personal wardrobe, clothing with live preview, and gun shops.</p></div>
+<div><h3>Phone</h3><p>Messages that reach offline players, contacts, notifications and apps added by your scripts.</p></div>
+<div><h3>Five PvP modes</h3><p>Arena, Gungame, Duel, Drift and Gang War, with levels, leaderboards and rewards.</p></div>
+</div></div></section>
+
+<section class="band deep"><div class="in pair"><div><h2 class="big">Two cities, two ways to play</h2>
+<p>Full RP and Semi RP share the same places under different rules. In Full RP, if no medic arrives within 30 seconds, you pay the hospital $100 and lose half your cash and your weapons. In Semi RP you are back after 5 seconds and pay $25.</p><p><a href="#city">How roleplay works</a></p></div>
+<img src="img/rp.webp" width="1640" height="928" alt="Full RP and Semi RP rules side by side, in Italian"></div></section>
+
+<section class="band mint"><div class="in"><h2 class="big">Tested automatically, now it's the game's turn</h2>
+<div class="nums"><div><b>117</b>tests on the rules</div><div><b>414</b>tests on a simulated server</div><div><b>299</b>tests with mock ESX, QBCore and Qbox scripts</div><div><b>14</b>tests with a real MariaDB database</div></div>
+<p>All of them pass. The first in-game session was on 25 December 2026 and turned up no problems, only ideas for improvement. Full in-game testing is still to be done. <a href="#roadmap-en">What's there and what's missing</a></p></div></section>
+
+<section class="band"><div class="in"><h2 class="big">Next to ESX, QBCore and Qbox</h2>
+<p>The others have years of real use and large communities. NEXO is brand new and aims for a simpler start.</p>
+<table class="stack"><thead><tr><th></th><th>ESX</th><th>QBCore</th><th>Qbox</th><th class="nx">NEXO</th></tr></thead><tbody>
+<tr><td>Core version</td><td>1.16.3</td><td>1.3.0</td><td>1.24.1</td><td class="nx">0.1.1 Beta</td></tr>
+<tr><td>Language</td><td>Lua</td><td>Lua</td><td>Lua</td><td class="nx">C#</td></tr>
+<tr><td>Database</td><td>Required, with oxmysql</td><td>Required, with oxmysql</td><td>Required, with oxmysql</td><td class="nx">Optional, only for third-party scripts</td></tr>
+<tr><td>License</td><td>GPL-3.0</td><td>GPL-3.0</td><td>GPL-3.0</td><td class="nx">GPL-3.0</td></tr>
+<tr><td>Ready-made scripts</td><td>Many</td><td>Many</td><td>Its own and most QBCore ones</td><td class="nx">Bridges for all three, still to be tested in game</td></tr>
+</tbody></table>
+<p>Data read on 25 December 2026 from the <a href="https://github.com/esx-framework/esx_core">ESX</a>, <a href="https://github.com/qbcore-framework/qb-core">QBCore</a> and <a href="https://github.com/Qbox-project/qbx_core">Qbox</a> repositories.</p></div></section>
+
+<section class="band deep"><div class="in pair"><img src="img/inventory.webp" width="1744" height="904" alt="NEXO inventory with item details, in Italian"><div><h2 class="big">The goal: your own server with an AI agent</h2>
+<p>You download the core, tell the agent what server you want, and it starts from a base that is ready and documented. The agent guide is already in the folder: tell it to read <code style="background:#14503e">AGENTS.md</code>. Type the server key into the file yourself, never in the chat.</p><p><a href="#roadmap-en">The steps to 1.0</a></p></div></div></section>
+<section class="band faq"><div class="in"><h2 class="big">Frequently asked questions</h2>
+<details><summary>Is NEXO free?</summary><p>Yes. The core is free, under the GPL-3.0 license: you can use, study and modify it.</p></details>
+<details><summary>Where can I download it?</summary><p>From GitHub: <a data-ext="zip">download the full folder</a> or <a data-ext="github">browse the code</a>. It is a beta: try it on your own computer before running a real server.</p></details>
+<details><summary>What do I need to try it?</summary><p>A Windows computer, GTA V Legacy, regular FiveM and a free Cfx.re key. The steps are in the <a href="#installation">installation</a> guide.</p></details>
+<details><summary>Do I need a database?</summary><p>No, NEXO saves its own data. A MariaDB database is only needed for third-party scripts that require one.</p></details>
+<details><summary>Do ESX, QBCore and Qbox scripts work?</summary><p>There are bridges for all three, tested with mock scripts. Real scripts still have to be tested in game. See the <a href="#compatibility">compatibility</a> page.</p></details>
+<details><summary>Do I need to know how to code?</summary><p>Text files are enough to change prices, jobs and places. New features need a script. If an AI agent is helping you, its guide is the <code>AGENTS.md</code> file in the folder.</p></details>
+<details><summary>Does it work with FiveM Enhanced?</summary><p>No, only FiveM Legacy for now. Enhanced support is planned for after 1.0.</p></details>
+<details><summary>Is the interface available in English?</summary><p>Yes. One configuration line switches the whole server to English: interface, messages and commands. It still has to be tested in game. The screenshots on this site are in Italian.</p></details>
+</div></section>
+</main>
+
+<div class="docs" id="docs" hidden>
+<nav class="side" aria-label="Documentazione"><details id="menu"><summary id="apri">Apri o chiudi l'indice</summary></details><div><label id="etichetta" for="cerca" style="font-weight:600">Cerca nelle guide</label><input id="cerca" type="search" autocomplete="off"><div id="indice"></div></div></nav>
+<div id="pagine">
+
+<article lang="it" id="installazione" data-g="Primi passi"><h1>Installazione</h1>
+<p>Come si avvia NEXO su un computer Windows con FiveM normale, cioè Legacy.</p>
+<p><a data-ext="zip"><b>Scarica la cartella di NEXO (ZIP)</b></a> oppure <a data-ext="github">apri la pagina GitHub</a>.</p>
+<div class="note"><p><b>È una beta.</b> Provala sul tuo computer prima di usarla per un server vero. Se un passo si blocca, scrivilo nel <a data-ext="discord">Discord</a>.</p></div>
+<h2>Cosa serve</h2><ul><li>Windows e GTA V Legacy.</li><li>Il client FiveM normale. La versione Enhanced non è supportata.</li><li>Una chiave gratuita, che ognuno crea per sé sul <a href="https://portal.cfx.re">portale Cfx.re</a>.</li></ul>
+<h2>I passi</h2><ol><li><a data-ext="zip">Scarica lo ZIP di NEXO</a>.</li>
+<li><b>Estrai lo ZIP prima di aprire qualsiasi file.</b> Clic destro sul file scaricato, <b>Estrai tutto</b>, scegli un posto semplice come <code>C:\nexo</code> e premi <b>Estrai</b>. Evita OneDrive. Non avviare niente da dentro lo ZIP: non funziona.</li>
+<li>Apri la cartella estratta <code>nexo-core-main</code> e fai doppio clic su <code>avvia_server.bat</code>. Si apre una finestra che ti guida.</li>
+<li>Premi Invio: scarica da solo il server FiveM dal sito ufficiale di Cfx.re, circa 45 MB, e lo mette al posto giusto.</li>
+<li>Quando chiede la chiave premi Invio: si apre il sito di Cfx.re. Entra, dai un nome al server e premi <b>Generate Key</b>. Poi apri il server appena creato e premi <b>Copy Key</b>.</li>
+<li>Torna nella finestra e premi Invio. La chiave si salva da sola e il server parte.</li>
+<li>Lascia aperta la finestra e apri l'icona <b>NEXO Legacy - FiveM</b> sul Desktop: avvia FiveM ed entra nel server. In alternativa apri FiveM, premi F8 e scrivi:</li></ol>
+<pre><code>connect 127.0.0.1</code></pre>
+<p>Dalla volta dopo basta aprire <code>avvia_server.bat</code>. Per cambiare la chiave apri <code>cambia_chiave.bat</code>.</p>
+<h2>Icone sul Desktop</h2><p>Per crearle apri una volta <code>avvia_server.bat</code>: non serve altro.</p><ul><li><b>Avvia server NEXO</b> avvia il server.</li><li><b>NEXO Legacy - FiveM</b> apre FiveM ed entra nel server. Compare solo se FiveM è installato: se lo installi dopo, riapri <code>avvia_server.bat</code>.</li></ul><p>Se sposti la cartella o cancelli le icone, riapri <code>avvia_server.bat</code> e tornano a posto.</p>
+<h2>Se il download automatico non riesce</h2><p>Scarica il server dalla <a href="https://docs.fivem.net/docs/server-download/">pagina ufficiale</a>: FiveM/RedM, Windows, Recommended. Accanto ad <code>avvia_server.bat</code> crea una cartella <code>server</code> ed estrai tutto lì, così da avere <code>server\FXServer.exe</code>. Poi riapri <code>avvia_server.bat</code>.</p>
+<h2>In alternativa, con txAdmin</h2><p>Qui non serve scaricare lo ZIP di NEXO: ci pensa txAdmin. Scarica il server come qui sopra, apri <code>FXServer.exe</code>, scegli <b>Remote URL Template</b> e incolla questo indirizzo:</p>
+<pre><code>https://raw.githubusercontent.com/Nexo-Framework/nexo-core/main/txadmin/recipe.yaml</code></pre>
+<h2>Diventare admin</h2><p>Quando entri, la console del server mostra la tua licenza. Copiala in <code>server-data\secrets.cfg</code>, togliendo il cancelletto davanti alla riga, e riavvia.</p>
+<pre><code>add_principal identifier.license:XXXXXXXX group.admin</code></pre>
+<h2>Due cose sulla sicurezza</h2><ul><li><b>Non dare a nessuno la cartella del server intera.</b> Dentro <code>secrets.cfg</code> c'è la tua chiave, e anche le copie in <code>backups</code> la contengono.</li><li>Di fabbrica entra solo il computer che ospita il server. Per aprirlo agli altri segui la parte «Aprire il server agli altri» del file <code>AGENTS.md</code>.</li></ul></article>
+
+<article lang="it" id="primo-ingresso" data-g="Primi passi"><h1>Primo ingresso e tasti</h1>
+<p>Dopo il caricamento entri nella stanza dei personaggi. La prima volta si apre subito il creatore.</p>
+<p>Puoi avere fino a tre personaggi. Soldi, statistiche, oggetti e aspetto appartengono al personaggio, non all'account. Un personaggio nuovo parte con 500 $ in contanti e 500 $ in banca.</p>
+<h2>Tasti</h2><table><thead><tr><th>Tasto</th><th>Cosa fa</th></tr></thead><tbody>
+<tr><td>F5</td><td>Scegli la modalità</td></tr><tr><td>F4</td><td>Full RP e Semi RP</td></tr><tr><td>F3</td><td>Telefono</td></tr><tr><td>TAB o F2</td><td>Inventario; in auto, nell'RP, anche il cruscotto</td></tr><tr><td>1-5</td><td>Usa l'oggetto in quel posto dell'inventario</td></tr><tr><td>E</td><td>Nell'RP: negozi, depositi, case e lavori</td></tr><tr><td>K</td><td>Nell'RP: baule, stando dietro all'auto</td></tr><tr><td>T</td><td>Chat; TAB cambia canale</td></tr><tr><td>ESC o P</td><td>Menu di pausa</td></tr><tr><td>F7</td><td>Mostra o nasconde l'HUD</td></tr><tr><td>F10</td><td>Pannello admin</td></tr><tr><td>Backspace</td><td>Nel Drift, rimette l'auto alla partenza</td></tr></tbody></table></article>
+
+<article lang="it" id="configurazione" data-g="Primi passi"><h1>Configurazione</h1>
+<p>Quasi tutto si cambia con file di testo, senza compilare. Dopo una modifica riavvia il server o la risorsa indicata.</p>
+<h2>Dove si trova cosa</h2><table><thead><tr><th>Cosa vuoi cambiare</th><th>File</th></tr></thead><tbody>
+<tr><td>Impostazioni generali</td><td><code>server-data/server.cfg</code></td></tr><tr><td>Chi entra e protezioni</td><td><code>server-data/sicurezza.cfg</code></td></tr><tr><td>Chiave e admin</td><td><code>server-data/secrets.cfg</code></td></tr><tr><td>Lavori, gradi e paghe</td><td><code>ench_jobs/config/lavori.cfg</code></td></tr><tr><td>Auto in vendita</td><td><code>ench_core/data/veicoli.txt</code></td></tr><tr><td>Garage e sequestri</td><td><code>ench_core/data/garage.txt</code></td></tr><tr><td>Case</td><td><code>ench_core/data/case.txt</code></td></tr><tr><td>Prezzi delle armerie</td><td><code>ench_core/data/armeria.txt</code></td></tr><tr><td>Prezzi dei vestiti</td><td><code>ench_core/data/abbigliamento.txt</code></td></tr><tr><td>Raccolta e mercato nero</td><td><code>ench_core/data/attivita.txt</code></td></tr><tr><td>Punti della città</td><td><code>ench_rp/data/citta.txt</code></td></tr></tbody></table>
+<h2>Voci più usate di server.cfg</h2><table><thead><tr><th>Voce</th><th>Di fabbrica</th><th>A cosa serve</th></tr></thead><tbody>
+<tr><td><code>ench_lang</code></td><td>it</td><td>Lingua di tutto il server: <code>it</code> o <code>en</code>. Nel file la riga comincia con <code>setr</code></td></tr>
+<tr><td><code>ench_start_cash</code></td><td>500</td><td>Contanti di un personaggio nuovo</td></tr><tr><td><code>ench_start_bank</code></td><td>500</td><td>Soldi in banca di un personaggio nuovo</td></tr><tr><td><code>ench_garage_slots</code></td><td>4</td><td>Veicoli per personaggio</td></tr><tr><td><code>ench_resale_percent</code></td><td>60</td><td>Quanto torna indietro rivendendo un'auto, in percentuale</td></tr><tr><td><code>ench_food_minutes</code></td><td>90</td><td>Minuti per passare da sazio ad affamato</td></tr><tr><td><code>ench_jail_seconds</code></td><td>300</td><td>Durata predefinita di un arresto</td></tr><tr><td><code>ench_gun_license</code></td><td>no</td><td>Con <code>polizia</code>, solo la polizia compra armi</td></tr><tr><td><code>ench_wear</code></td><td>1</td><td>Usura delle armi: 0 spenta, 2 doppia</td></tr></tbody></table>
+<h2>Spostare un punto sulla mappa</h2><ol><li>In gioco vai nel posto giusto, premi F8 e scrivi <code>pos</code>.</li><li>Copia la riga nel file giusto.</li><li>Riavvia la risorsa, per esempio <code>restart ench_rp</code>.</li></ol>
+<h2>Spegnere una modalità</h2><p>Metti un cancelletto davanti alla sua riga in <code>server.cfg</code>.</p><pre><code># ensure ench_drift</code></pre>
+<div class="note"><p><b>Attenzione al punto e virgola.</b> Nei file <code>.cfg</code> di FiveM quello che segue un punto e virgola viene eseguito anche dentro un commento.</p></div></article>
+
+<article lang="it" id="accessi" data-g="Primi passi"><h1>Accessi e sicurezza</h1>
+<p>Di fabbrica entra solo il computer che ospita il server. Steam e Discord sono spenti e non servono.</p>
+<h2>Decidere chi entra</h2><p>Le opzioni stanno in <code>sicurezza.cfg</code> e si possono combinare. Gli admin passano sempre, chi è bannato mai.</p><table><thead><tr><th>Opzione</th><th>Effetto</th></tr></thead><tbody><tr><td><code>ench_access_steam</code></td><td>Serve Steam collegato. Va accesa insieme a <code>sv_enforceSteamAuth</code></td></tr><tr><td><code>ench_access_discord</code></td><td>Serve Discord collegato</td></tr><tr><td><code>ench_access_guild</code></td><td>Entra solo chi è nel tuo server Discord; serve un bot</td></tr><tr><td><code>ench_access_roles</code></td><td>Entra solo chi ha uno dei ruoli scelti</td></tr><tr><td><code>ench_access_list</code></td><td>Entra solo chi approvi tu</td></tr></tbody></table>
+<p>Il comando <code>accessi</code> in console dice cosa è acceso e cosa manca.</p>
+<h2>Anti-cheat</h2><p>È una prima fase: limita i messaggi troppo frequenti, i modelli vietati e la creazione di oggetti in massa. Non espelle e non banna da solo.</p><ul><li><code>ench_guard 0</code>: spento. È il valore di fabbrica.</li><li><code>ench_guard 1</code>: avvisa soltanto.</li><li><code>ench_guard 2</code>: blocca.</li></ul><p>Parte spento, per non disturbare chi sta solo provando.</p>
+<h2>Ban</h2><p>Un ban vale per tutti gli account collegati alla persona e può avere una scadenza. Si dà dal pannello F10 o dalla console.</p></article>
+
+<article lang="it" id="citta" data-g="Il gioco"><h1>Full RP e Semi RP</h1>
+<p>Stessa città, regole diverse. Si entra con F4 e il portafoglio è lo stesso nelle due versioni.</p>
+<table class="stack"><thead><tr><th></th><th>Full RP</th><th>Semi RP</th></tr></thead><tbody><tr><td>Tempo a terra</td><td>30 secondi</td><td>5 secondi</td></tr><tr><td>Ospedale</td><td>100 $</td><td>25 $</td></tr><tr><td>Cosa perdi</td><td>Metà dei contanti e le armi</td><td>Niente altro</td></tr><tr><td>Pistola</td><td>1.500 $</td><td>400 $</td></tr></tbody></table><p>Il conto si paga solo se nessun medico arriva in tempo.</p>
+<h2>Depositi</h2><p>Il deposito personale ha 40 posti e 100 kg, e si apre da quattro punti con lo stesso contenuto. I colleghi hanno un deposito comune in sede. Il baule di un'auto a noleggio o di servizio sparisce con l'auto.</p>
+<h2>Raccolta e mercato nero</h2><p>C'è una filiera illegale di esempio: si raccoglie, si lavora in laboratorio e si vende per contanti. Attese, limiti all'ora, ricette e prezzi stanno in <code>attivita.txt</code>. Furti e rapine non ci sono ancora.</p>
+<h2>Usura</h2><p>Ogni colpo a segno consuma coltello e mazza, ogni caricatore consuma la pistola. A zero serve un kit di riparazione.</p></article>
+
+<article lang="it" id="lavori" data-g="Il gioco"><h1>Lavori</h1>
+<p>Ci si fa assumere al centro impiego, poi si va in sede e si preme E. Medico e polizia sono solo su invito.</p>
+<table class="stack"><thead><tr><th>Lavoro</th><th>Cosa si fa</th><th>Paga ogni 10 minuti</th></tr></thead><tbody><tr><td>Corriere</td><td>Consegne ai negozi</td><td>30-60 $</td></tr><tr><td>Netturbino</td><td>Raccolta nel quartiere</td><td>30-60 $</td></tr><tr><td>Tassista</td><td>Corse con passeggeri</td><td>30-60 $</td></tr><tr><td>Meccanico</td><td>Auto in panne</td><td>30-60 $</td></tr><tr><td>Medico</td><td>Cure e rianimazione</td><td>60-120 $</td></tr><tr><td>Polizia</td><td>Arresti e multe</td><td>110-180 $</td></tr></tbody></table><p>I compiti completati si pagano a parte.</p>
+<h2>Creare un lavoro</h2><p>Copia una sezione di <code>lavori.cfg</code>, cambiala e scrivi <code>restart ench_jobs</code> in console. Se c'è un errore, quel lavoro viene saltato e la console dice quale riga correggere.</p>
+<pre><code>[giardiniere]
+nome = Giardiniere
+descrizione = Taglia l'erba dei parchi della città.
+tipo = consegne
+assunzione = libera
+sede = -265.0,-963.6,31.2
+posto_auto = -270.0,-960.0,31.0,90
+auto = mower
+icona = 478
+colore = 47
+tappe = 4
+durata = 4
+compito = Taglio
+gesto = WORLD_HUMAN_CLIPBOARD
+paga_compito = 10
+paga_fine_giro = 20
+punti = negozi
+grado = Apprendista | 30 | 0 | 0
+grado = Giardiniere | 45 | 10 | 30
+grado = Capo giardiniere | 60 | 25 | nomina</code></pre>
+<p>Un grado si scrive così: nome, paga ogni 10 minuti, aumento percentuale sui compiti, compiti per arrivarci. I tipi sono <code>consegne</code>, <code>corse</code>, <code>interventi</code> e <code>libero</code>.</p>
+<h2>Cassa e fatture</h2><p>Chi è in turno può versare nella cassa del lavoro. Solo dal grado scelto in poi si vede il saldo, si preleva e si emettono fatture. Si gestisce tutto dall'app Lavori.</p>
+<h2>Polizia e soccorso</h2><ul><li>Un agente in turno può arrestare chi è entro 6 metri, con durata e motivo.</li><li>Uscire dal server non cancella la pena: il tempo si ferma e riprende al rientro.</li><li>Una multa è una fattura: si paga dal telefono e va alla cassa della polizia.</li><li>Con <code>/soccorso</code> in chat si avvisano i medici in turno.</li></ul></article>
+
+<article lang="it" id="veicoli" data-g="Il gioco"><h1>Veicoli, garage e case</h1>
+<p>Si comprano solo nell'RP. Il pagamento prende prima i contanti, poi la banca.</p>
+<h2>Veicoli</h2><ul><li>In catalogo ci sono 18 veicoli, da 7.500 $ a 100.000 $.</li><li>Ogni personaggio può averne quattro, e uno solo fuori per volta.</li><li>Si richiama e si parcheggia vicino a un garage, con l'auto entro 20 metri.</li><li>Un'auto distrutta, o lasciata fuori tornando in lobby, finisce al sequestro. Il ritiro costa 50 $.</li><li>Chi si disconnette ritrova l'auto in garage senza pagare.</li><li>Rivendendo si recupera il 60% del prezzo.</li></ul>
+<p>Per aggiungere un'auto scrivi una riga in <code>veicoli.txt</code>:</p><pre><code>sultan|Sultan|Karin|32000|sportive|automobile|0|0</code></pre>
+<h2>Case</h2><p>Un personaggio ha una casa, in affitto o di proprietà. Si entra dalla porta in un interno separato dagli altri giocatori. L'armadio ha 30 posti e 80 kg e non viene svuotato quando finisce l'affitto.</p>
+<table class="stack"><thead><tr><th>Casa</th><th>Affitto</th><th>Acquisto</th></tr></thead><tbody><tr><td>Monolocale a Strawberry</td><td>75 $ per 3 giorni</td><td>30.000 $</td></tr><tr><td>Bilocale a Vespucci</td><td>200 $ per 7 giorni</td><td>55.000 $</td></tr><tr><td>Villetta a Rockford Hills</td><td>450 $ per 7 giorni</td><td>150.000 $</td></tr><tr><td>Attico a Del Perro</td><td>600 $ per 7 giorni</td><td>Non in vendita</td></tr></tbody></table>
+<div class="note"><p>Le posizioni di porte e interni sono di partenza e vanno controllate in gioco.</p></div></article>
+
+<article lang="it" id="telefono" data-g="Il gioco"><h1>Telefono</h1>
+<p>Si apre con F3. Il numero di un personaggio è il suo codice, che si legge in Messaggi o in Rubrica.</p>
+<ul><li><b>Messaggi:</b> arrivano anche a chi è offline, che li trova al rientro. Ne restano 50 per personaggio.</li><li><b>Rubrica:</b> fino a 50 contatti con il nome che preferisci.</li><li><b>Notifiche:</b> messaggi, fatture, stipendi, sequestri e avvisi della casa.</li><li><b>Chiama:</b> fa solo squillare il telefono dell'altro. Per parlare serve una risorsa voce esterna.</li><li><b>Nell'RP:</b> Garage, Concessionario, Fatture, Casa, Lavori, Polizia e Soccorso.</li></ul>
+<p>Uno script può aggiungere la sua app: <a href="#app-telefono">ecco come</a>.</p></article>
+
+<article lang="it" id="modalita" data-g="Il gioco"><h1>Modalità PvP e livelli</h1>
+<p>Si scelgono con F5. Ogni modalità è una risorsa a parte e si può spegnere da sola.</p>
+<table><thead><tr><th>Modalità</th><th>Come si vince</th></tr></thead><tbody><tr><td>Arena</td><td>25 eliminazioni o il punteggio migliore dopo 10 minuti</td></tr><tr><td>Gungame</td><td>15 livelli, un'arma diversa per ognuno</td></tr><tr><td>Duello</td><td>Uno contro uno, primo a 3 round</td></tr><tr><td>Drift</td><td>Punti derapando, con record personale</td></tr><tr><td>Gang War</td><td>Due squadre si contendono tre zone</td></tr></tbody></table>
+<h2>Esperienza</h2><table><thead><tr><th>Azione</th><th>Punti</th></tr></thead><tbody><tr><td>Eliminazione</td><td>100, oppure 20 sulla stessa persona entro 5 minuti</td></tr><tr><td>Vittoria in Arena o Gungame</td><td>500</td></tr><tr><td>Duello vinto</td><td>300</td></tr><tr><td>Gang War vinta</td><td>400, più 150 per zona presa</td></tr><tr><td>Tempo nell'RP</td><td>50 ogni 10 minuti</td></tr><tr><td>Compito di lavoro</td><td>15</td></tr></tbody></table><p>Il livello massimo è 100. A ogni livello si ricevono 10 $ per il numero del livello.</p></article>
+
+<article lang="it" id="comandi" data-g="Gestire il server"><h1>Comandi e pannello admin</h1>
+<p>I comandi si scrivono nella console del server. Molte azioni si fanno anche in gioco dal pannello F10. Ogni comando ha anche un nome inglese, elencato nella versione inglese di questa pagina.</p>
+<table><thead><tr><th>Comando</th><th>Cosa fa</th></tr></thead><tbody>
+<tr><td><code>stato</code></td><td>Situazione del server</td></tr><tr><td><code>salva</code></td><td>Salva e crea una copia dei dati</td></tr><tr><td><code>soldi &lt;id&gt; &lt;importo&gt;</code></td><td>Dà soldi</td></tr><tr><td><code>dai &lt;id&gt; &lt;oggetto&gt; [quantità]</code></td><td>Dà un oggetto</td></tr><tr><td><code>xp &lt;id&gt; &lt;punti&gt;</code></td><td>Dà esperienza</td></tr><tr><td><code>lavoro &lt;id&gt; &lt;lavoro&gt; [grado]</code></td><td>Assegna un lavoro; <code>nessuno</code> lo toglie</td></tr><tr><td><code>scarcera &lt;id&gt;</code></td><td>Libera dalla cella</td></tr><tr><td><code>ban &lt;id o licenza&gt; [giorni] &lt;motivo&gt;</code></td><td>Banna; con 0 giorni è permanente</td></tr><tr><td><code>unban &lt;licenza&gt;</code></td><td>Toglie il ban</td></tr><tr><td><code>bans</code></td><td>Elenca i ban attivi</td></tr><tr><td><code>accessi</code></td><td>Mostra le regole d'ingresso</td></tr><tr><td><code>approva</code>, <code>disapprova</code>, <code>approvati</code></td><td>Gestiscono la lista di chi può entrare</td></tr><tr><td><code>movimenti [filtro] [righe]</code></td><td>Registro dei soldi</td></tr><tr><td><code>azioni [filtro] [righe]</code></td><td>Registro delle azioni</td></tr><tr><td><code>kvp</code></td><td>Misura lo spazio e i tempi dei salvataggi</td></tr></tbody></table>
+<h2>Segnalazioni</h2><p>Un giocatore scrive <code>/report</code> seguito dal problema. Il messaggio non compare in chat: arriva agli admin nella scheda Segnalazioni di F10.</p></article>
+
+<article lang="it" id="script" data-g="Per chi sviluppa"><h1>Usare NEXO da uno script</h1>
+<p>Una risorsa Lua o C# usa NEXO da fuori, senza toccarne i sorgenti. Gli export rispondono solo dal lato server.</p>
+<pre><code>local p = exports.ench_core:GetPlayer(source)  -- nil se non ha scelto il personaggio
+if not p then return end
+print(p.name, p.job, p.grade, p.cash, p.bank)
+
+if exports.ench_core:RemoveMoney(source, 'bank', 100, 'Biglietto') then
+    exports.ench_core:AddItem(source, 'water', 1)
+    exports.ench_core:Notify(source, 'ok', 'Grazie!')
+end</code></pre>
+<p><code>RemoveMoney</code> risponde <code>false</code> e non toglie niente se i soldi non bastano.</p>
+<h2>Giocatori, soldi e lavoro</h2><table><thead><tr><th>Export</th><th>Risposta</th></tr></thead><tbody>
+<tr><td><code>GetPlayer(id)</code>, <code>GetPlayers()</code></td><td>Dati di un giocatore; elenco degli id con un personaggio</td></tr><tr><td><code>GetCharacter(codice)</code></td><td>Dati di un personaggio, anche fuori gioco</td></tr><tr><td><code>GetMoney(id, conto)</code></td><td>Saldo, o -1 se non valido. Conto: <code>cash</code>, <code>bank</code>, <code>society:lavoro</code></td></tr><tr><td><code>AddMoney</code>, <code>RemoveMoney</code>, <code>SetMoney(id, conto, importo, motivo)</code></td><td>true o false</td></tr><tr><td><code>SetJob(id, lavoro, grado)</code>, <code>SetDuty(id, true)</code></td><td>true o false</td></tr><tr><td><code>HasJob</code>, <code>HasGrade</code>, <code>IsBoss</code>, <code>OnDuty</code>, <code>IsPolice</code>, <code>IsAdmin</code></td><td>true o false</td></tr><tr><td><code>Notify(id, tipo, testo)</code></td><td>Tipi: <code>info</code>, <code>ok</code>, <code>warn</code>, <code>error</code>, <code>money</code></td></tr><tr><td><code>LogAction(chi, azione, dettaglio)</code></td><td>Scrive nel registro delle azioni</td></tr></tbody></table>
+<h2>Oggetti e depositi</h2><table><thead><tr><th>Export</th><th>Risposta</th></tr></thead><tbody><tr><td><code>AddItem</code>, <code>RemoveItem(id, oggetto, quantità, datiJson, posto)</code></td><td>true o false</td></tr><tr><td><code>GetItemCount(id, oggetto)</code>, <code>GetItems(id)</code>, <code>CanCarry(id, oggetto, quantità)</code></td><td>Quantità, borsa, true o false</td></tr><tr><td><code>RegisterItem(nome, etichetta, grammi, massimo, usabile, descrizione, immagine)</code></td><td>Aggiunge un oggetto</td></tr><tr><td><code>SetUsable(nome)</code></td><td>Usarlo farà partire <code>nexo:useItem</code></td></tr><tr><td><code>RegisterStash(codice, nome, posti, grammi)</code>, <code>OpenStash(id, codice, nome, posti, grammi)</code></td><td>Crea o apre un deposito</td></tr></tbody></table>
+<h2>Veicoli, case, fatture e moderazione</h2><table><thead><tr><th>Export</th><th>Risposta</th></tr></thead><tbody><tr><td><code>GetVehicles(codice)</code>, <code>GetVehicle(targa)</code>, <code>GetGarages()</code></td><td>Veicoli di proprietà e garage</td></tr><tr><td><code>GetHouse(codice)</code>, <code>GetHouses()</code></td><td>Contratto di casa; catalogo</td></tr><tr><td><code>CreateInvoice(codice, lavoro, importo, motivo, giorni)</code></td><td>Numero della fattura, 0 se i dati non vanno bene</td></tr><tr><td><code>GetInvoices(codice)</code>, <code>PayInvoice(codice, id)</code></td><td>Elenco; true o false</td></tr><tr><td><code>GetJail(id)</code></td><td>Tempo rimasto, motivo e agente</td></tr><tr><td><code>BanLicense(licenza, giorni, motivo)</code>, <code>UnbanLicense(licenza)</code></td><td>true o false</td></tr></tbody></table>
+<h2>Da dove iniziare</h2><p>Nel progetto c'è la risorsa <code>esempio_nexo</code>, piccola e commentata. È spenta: per provarla togli il cancelletto a <code>ensure esempio_nexo</code> in <code>server.cfg</code>.</p></article>
+
+<article lang="it" id="eventi" data-g="Per chi sviluppa"><h1>Eventi e stati</h1>
+<p>NEXO avvisa gli altri script con eventi sul server che iniziano per <code>nexo:</code>.</p>
+<pre><code>AddEventHandler('nexo:playerLoaded', function(id)
+    local p = exports.ench_core:GetPlayer(id)
+    if p then print(p.name .. ' è entrato in città') end
+end)</code></pre>
+<table><thead><tr><th>Evento</th><th>Dati</th></tr></thead><tbody><tr><td><code>nexo:playerLoaded</code></td><td>id</td></tr><tr><td><code>nexo:playerUnloaded</code></td><td>id, uscito</td></tr><tr><td><code>nexo:moneyChanged</code></td><td>id, conto, differenza, adesso, motivo</td></tr><tr><td><code>nexo:jobChanged</code></td><td>id, lavoro, grado</td></tr><tr><td><code>nexo:itemChanged</code></td><td>id, oggetto, quantità, differenza</td></tr><tr><td><code>nexo:useItem</code></td><td>id, oggetto, posto, datiJson</td></tr><tr><td><code>nexo:playerDown</code></td><td>id, uccisore, arma</td></tr><tr><td><code>nexo:playerRevived</code></td><td>id, idMedico</td></tr><tr><td><code>nexo:playerJailed</code></td><td>id, secondi, motivo, idAgente</td></tr><tr><td><code>nexo:playerReleased</code></td><td>id, motivo, idAutore</td></tr><tr><td><code>nexo:vehicleBought</code></td><td>id, targa, modello, prezzo</td></tr><tr><td><code>nexo:vehicleImpounded</code></td><td>id, targa, modello, motivo, tariffa</td></tr><tr><td><code>nexo:invoicePaid</code></td><td>id, fattura, codiceDebitore, lavoro, importo</td></tr><tr><td><code>nexo:phoneCall</code></td><td>codiceChiamante, codiceChiamato, nomeChiamante</td></tr></tbody></table><p>Ce ne sono altri per vendita, richiamo, parcheggio e ritiro dei veicoli, depositi, fame e sete, fatture create e segnalazioni.</p>
+<h2>State Bag del giocatore</h2><p>Le scrive solo il server. Dal client si leggono con <code>LocalPlayer.state</code>.</p><table><thead><tr><th>Nome</th><th>Contenuto</th></tr></thead><tbody><tr><td><code>cash</code>, <code>bank</code></td><td>Contanti e banca</td></tr><tr><td><code>job</code>, <code>jobgrade</code>, <code>duty</code></td><td>Lavoro, grado e turno</td></tr><tr><td><code>gamemode</code>, <code>charname</code></td><td>Modalità e nome del personaggio</td></tr><tr><td><code>food</code>, <code>water</code></td><td>Fame e sete, da 0 a 100</td></tr><tr><td><code>jail</code></td><td>true se è in cella</td></tr></tbody></table></article>
+
+<article lang="it" id="app-telefono" data-g="Per chi sviluppa"><h1>Aggiungere un'app al telefono</h1>
+<p>Bastano tre passi in Lua. Il telefono disegna da solo una schermata con titolo, testo e righe.</p>
+<pre><code>local TOKEN = GetConvar('ench_token', '')
+
+-- 1. L'app: id, nome, icona, colore, richiesta, modalità
+exports.ench_core:RegisterPhoneApp('mia_app', 'La mia app', 'job', 'sky', 'miaapp:scheda', 'rpfull,rpsemi')
+
+-- 2. La richiesta va annunciata ogni pochi secondi
+CreateThread(function()
+    while true do
+        TriggerEvent('ench_nui:l:rpcAdd', TOKEN, 'miaapp:scheda', 1000)
+        Wait(5000)
+    end
+end)
+
+-- 3. La risposta, quando un giocatore tocca l'app
+AddEventHandler('ench_nui:l:rpcCall', function(token, id, request, name)
+    if token ~= TOKEN or name ~= 'miaapp:scheda' then return end
+    local p = exports.ench_core:GetPlayer(id)
+    if not p then
+        TriggerClientEvent('ench_nui:client:rpc', id, request, false, 'Personaggio non trovato')
+        return
+    end
+    TriggerClientEvent('ench_nui:client:rpc', id, request, true, json.encode({
+        title = 'La mia app',
+        text = 'Ciao ' .. p.name,
+        rows = { { label = 'Contanti', value = '$ ' .. p.cash } }
+    }))
+end)</code></pre>
+<ul><li><b>Icone:</b> car, bank, shop, job, stats, board, settings, server, phone.</li><li><b>Colori:</b> emerald, rose, sky, amber, violet, slate.</li><li>Il token esiste solo sul server. Non mandarlo mai al client.</li></ul></article>
+
+<article lang="it" id="compatibilita" data-g="Per chi sviluppa"><h1>Script ESX, QBCore e Qbox</h1>
+<p>NEXO può rispondere agli script come se fosse uno dei tre framework. I ponti sono scritti da zero e di fabbrica sono spenti.</p>
+<div class="note"><p><b>Non ancora provato in gioco.</b> I test usano script e inventari finti, più un database MariaDB vero su un FiveM simulato. Nessuno script comprato è stato provato.</p></div>
+<h2>Accendere i ponti</h2><ol><li>In <code>server.cfg</code> togli il cancelletto a <code>exec compat.cfg</code>.</li><li>Aggiungi <code>oxmysql</code> e <code>ox_lib</code> in <code>resources/[librerie]</code> e accendili in <code>compat.cfg</code>.</li><li>Installa MariaDB, crea il database vuoto <code>nexo</code> e scrivi il collegamento in <code>secrets.cfg</code>.</li><li>Non installare es_extended, qb-core o qbx_core originali: hanno lo stesso nome dei ponti.</li></ol>
+<h2>A che punto siamo</h2><table><thead><tr><th>Parte</th><th>Stato</th></tr></thead><tbody><tr><td>Soldi, lavori e gradi</td><td>Collegati, provati con script finti</td></tr><tr><td>qs-inventory, ox_inventory, qb-inventory</td><td>Collegati, provati con copie finte</td></tr><tr><td>ps, lj, codem, core e jaksam inventory</td><td>Scritti dalla documentazione, mai eseguiti</td></tr><tr><td>Veicoli</td><td>Copiati da NEXO verso le tabelle ESX e QBCore, non al contrario</td></tr><tr><td>Società, case, vestiti e menu di polizia di altri script</td><td>Non collegati</td></tr></tbody></table></article>
+
+<article lang="it" id="architettura" data-g="Per chi sviluppa"><h1>Come è fatto NEXO</h1>
+<p>Il server decide, il client chiede e mostra. Soldi, oggetti, auto e distanze si controllano sempre sul server.</p>
+<table><thead><tr><th>Risorsa</th><th>Compito</th></tr></thead><tbody><tr><td><code>ench_core</code></td><td>Personaggi, soldi, oggetti, veicoli, case e salvataggi</td></tr><tr><td><code>ench_nui</code></td><td>Tutte le schermate, chat e pausa comprese</td></tr><tr><td><code>ench_loading</code></td><td>Schermata di caricamento</td></tr><tr><td><code>ench_rp</code>, <code>ench_jobs</code></td><td>Città e lavori</td></tr><tr><td><code>ench_arena</code>, <code>ench_gungame</code>, <code>ench_duel</code>, <code>ench_drift</code>, <code>ench_gangwar</code></td><td>Le modalità PvP</td></tr><tr><td><code>ench_bridge</code> e i tre ponti</td><td>Compatibilità con altri framework</td></tr></tbody></table>
+<h2>Le scelte principali</h2><ul><li><b>C# per la logica.</b> Le regole pure sono separate da FiveM, così si provano senza aprire il gioco.</li><li><b>React e Svelte per l'interfaccia.</b> C'è una sola pagina web aperta invece di molte.</li><li><b>Dati nel KVP di FiveM.</b> È l'archivio già incluso nel server, quindi non serve installare un database.</li><li><b>Formati con versione.</b> I salvataggi vecchi si leggono ancora dopo un aggiornamento.</li><li><b>Token tra le risorse.</b> Un giocatore non può imitare gli eventi interni del server.</li></ul></article>
+
+<article lang="it" id="versione-0-1" data-g="Il progetto"><h1>NEXO 0.1 Beta: cosa è stato fatto</h1>
+<p>È la prima versione, ancora di base. Serve a provare tutto in gioco e a migliorare, non è quella ufficiale.</p>
+<div class="note"><p><b>Come leggere questa pagina.</b> Tutto quello che segue è scritto e ha superato le prove automatiche. Il collaudo in gioco è appena iniziato.</p></div>
+<h2>La base</h2><p>Personaggi, inventario, negozi, depositi, livelli, cinque modalità PvP, Full RP e Semi RP, cinque lavori, chat, telefono, pannello admin e ponti per altri framework.</p>
+<h2>Cosa si è aggiunto</h2><ol class="steps">
+<li><b>Strumenti comuni</b><span>Conti dei lavori, registro dei soldi e delle azioni, permessi per grado, app esterne nel telefono.</span></li>
+<li><b>Veicoli</b><span>Concessionario, garage, richiamo, parcheggio, sequestro e rivendita.</span></li>
+<li><b>Economia</b><span>Cassa del lavoro, stipendi automatici, fatture e menu del capo.</span></li>
+<li><b>Moderazione</b><span>Ban con scadenza, segnalazioni dei giocatori, storico degli accessi e pannello a schede.</span></li>
+<li><b>Polizia e medici</b><span>Il lavoro di polizia, arresto con cella a tempo, multe, chiamata dei soccorsi e cure.</span></li>
+<li><b>Negozi</b><span>Abbigliamento con prova dal vivo, armerie, porto d'armi facoltativo e armi nuove.</span></li>
+<li><b>Case</b><span>Affitto, acquisto, interno separato e armadio.</span></li>
+<li><b>Telefono</b><span>Messaggi anche offline, rubrica, centro notifiche e squillo.</span></li>
+<li><b>Attività</b><span>Raccolta, preparazione a tempo e mercato nero.</span></li>
+<li><b>Accessi</b><span>Scelta di chi entra, ban su tutti gli account collegati e prima fase dell'anti-cheat.</span></li>
+<li><b>Italiano e inglese</b><span>Una sola impostazione cambia la lingua di tutto il server.</span></li>
+<li><b>Per chi sviluppa</b><span>Guide, risorsa di esempio e tabella onesta delle compatibilità.</span></li></ol>
+<h2>Quanto è stato provato</h2><table><thead><tr><th>Prova</th><th>Esito</th></tr></thead><tbody><tr><td>Regole del gioco</td><td>117 su 117</td></tr><tr><td>Server simulato</td><td>414 su 414</td></tr><tr><td>Ponti con script finti</td><td>299 su 299</td></tr><tr><td>Database MariaDB vero</td><td>14 su 14</td></tr><tr><td>Carico simulato</td><td>40 e 60 giocatori finti, nessun errore</td></tr><tr><td>In gioco</td><td>Prima entrata il 25 dicembre 2026, nessun problema rilevato; collaudo completo da fare</td></tr></tbody></table><p>Il carico simulato misura solo il lavoro del server, non la rete né la grafica.</p></article>
+
+<article lang="it" id="correzioni" data-g="Il progetto"><h1>Correzioni e migliorie</h1>
+<p>Ogni correzione si scrive qui, con quello che succedeva e quello che succede ora.</p>
+<h2>NEXO 0.1.1 Beta, 26 dicembre 2026</h2><ul><li><b>Server FiveM:</b> al primo avvio si scarica da solo dal sito ufficiale.</li><li><b>Chiave:</b> la chiede la finestra e la salva, senza file da modificare.</li><li><b>Cartella incompleta:</b> la finestra lo dice subito e spiega cosa fare.</li></ul>
+<h2>Migliorie dopo la prima prova</h2><p>La prima entrata in gioco, il 25 dicembre 2026, non ha mostrato problemi. Queste migliorie sono dello stesso giorno e vanno ancora provate in gioco.</p>
+<ul><li><b>Inglese:</b> tutto il server si può usare in italiano o in inglese.</li><li><b>Guida con F1:</b> elenca le funzioni, dice dove trovarle e permette di segnare cosa funziona e cosa no.</li><li><b>Creatore del personaggio:</b> viso, vestiti e accessori a caso, con la possibilità di tornare indietro.</li></ul>
+<h2>Già corrette</h2><p>Superano le prove automatiche dove esistono. Vanno ancora confermate in gioco.</p>
+<table class="stack"><thead><tr><th>Dove</th><th>Prima</th><th>Ora</th></tr></thead><tbody>
+<tr><td>Cella</td><td>Uscire e rientrare liberava dalla pena</td><td>Il tempo si ferma e riprende al rientro</td></tr>
+<tr><td>Cella</td><td>Dopo i primi secondi si poteva perdere la protezione dai danni</td><td>La protezione resta fino a fine pena</td></tr>
+<tr><td>Fine pena</td><td>Chi era arrestato in casa non aveva un punto di ritorno corretto</td><td>Riparte dalla porta di casa</td></tr>
+<tr><td>Garage</td><td>Contava solo dove si trovava il proprietario</td><td>Anche l'auto deve essere entro 20 metri</td></tr>
+<tr><td>Uscita dal server</td><td>L'auto lasciata fuori finiva al sequestro</td><td>Torna in garage senza multa</td></tr>
+<tr><td>Aeroporto</td><td>Il deposito delle auto sequestrate non si caricava</td><td>Si carica, con un nome tutto suo</td></tr>
+<tr><td>Prezzi</td><td>Un'auto arrivava a 1.000.000 $ e il sequestro a 500 $ o più</td><td>Auto da 7.500 a 100.000 $, sequestro 50 $, panino 2 $</td></tr>
+<tr><td>Stipendi</td><td>Il meccanico era pagato ogni minuto</td><td>Ogni 10 minuti, come gli altri</td></tr>
+<tr><td>Caricamento</td><td>La percentuale poteva restare ferma al 2%</td><td>Avanza sempre e dice cosa sta caricando</td></tr>
+<tr><td>Telefono</td><td>Alcune app della città si vedevano ma non si aprivano</td><td>Si aprono</td></tr>
+<tr><td>Avvio</td><td>La console mostrava avvisi inutili</td><td>Avvio pulito nelle prove</td></tr></tbody></table></article>
+
+<article lang="it" id="roadmap" data-g="Il progetto"><h1>Verso la 1.0</h1>
+<p>Oggi NEXO è alla 0.1.1 Beta. Diventa 1.0, la prima ufficiale, quando tutti i moduli sono inseriti e confermati in gioco.</p>
+<h2>Cosa c'è già e cosa manca</h2>
+<table class="stack"><thead><tr><th>Parte</th><th>C'è già</th><th>Manca</th></tr></thead><tbody>
+<tr><td>Personaggi</td><td>Creatore, soldi, inventario, livelli</td><td>Niente in programma</td></tr>
+<tr><td>Lavori</td><td>Sei lavori, stipendi, cassa, fatture</td><td>Niente in programma</td></tr>
+<tr><td>Veicoli</td><td>Concessionario, garage, sequestro, rivendita</td><td>Scuola guida e patente, carburante, accessori</td></tr>
+<tr><td>Armi</td><td>Armerie, usura, riparazione</td><td>Accessori</td></tr>
+<tr><td>Criminalità</td><td>Raccolta, laboratorio, mercato nero</td><td>Furti e rapine</td></tr>
+<tr><td>Case e telefono</td><td>Affitto, acquisto, messaggi, rubrica, app</td><td>Niente in programma; la voce resta a una risorsa esterna</td></tr>
+<tr><td>Sicurezza</td><td>Accessi, ban, segnalazioni, anti-cheat che avvisa</td><td>Le due fasi successive dell'anti-cheat</td></tr>
+<tr><td>Lingue</td><td>Italiano e inglese in tutto il server</td><td>Provare l'inglese in gioco</td></tr>
+<tr><td>Installazione</td><td>A mano o con txAdmin, più la guida per l'agente IA</td><td>Confermarla su un computer nuovo</td></tr></tbody></table>
+<p>«C'è già» vuol dire scritto e superato dalle prove automatiche. In gioco ogni parte va ancora confermata, una per una. L'elenco di ciò che manca può cambiare.</p>
+<h2>Come funzionano i numeri</h2><ol class="steps"><li><b>0.1.1 Beta</b><span>Quella di oggi. Una correzione piccola diventa 0.1.2, 0.1.3 e così via.</span></li><li><b>0.2, 0.3...</b><span>Un numero nuovo per ogni gruppo di moduli o novità.</span></li><li><b>1.0</b><span>Tutti i moduli inseriti e confermati in gioco.</span></li></ol>
+<h2>Il download è aperto</h2><p>Dal 26 dicembre 2026 la Beta si scarica da <a data-ext="github">GitHub</a>, con licenza GPL-3.0. Di fabbrica entra solo il computer di chi la prova. La prova completa in gioco è ancora da finire.</p>
+<h2>Dopo la 1.0</h2><p>Il supporto a FiveM Enhanced.</p>
+<h2>Cosa permette la GPL-3.0</h2><p>Il core è gratis: chiunque può usarlo, studiarlo e modificarlo. Chi distribuisce una versione modificata deve condividerne il codice con la stessa licenza.</p></article>
+
+<article id="installation" lang="en" data-g="Getting started"><h1>Installation</h1>
+<p>How to start NEXO on a Windows computer with regular FiveM, also called Legacy.</p>
+<p><a data-ext="zip"><b>Download the NEXO folder (ZIP)</b></a> or <a data-ext="github">open the GitHub page</a>.</p>
+<div class="note"><p><b>This is a beta.</b> Try it on your own computer before running a real server. If a step gets stuck, tell us on <a data-ext="discord">Discord</a>.</p></div>
+<h2>What you need</h2><ul><li>Windows and GTA V Legacy.</li><li>The regular FiveM client. The Enhanced version is not supported.</li><li>A free key, which everyone creates for themselves on the <a href="https://portal.cfx.re">Cfx.re portal</a>.</li></ul>
+<h2>The steps</h2><ol><li><a data-ext="zip">Download the NEXO ZIP</a>.</li>
+<li><b>Extract the ZIP before opening any file.</b> Right-click the downloaded file, choose <b>Extract All</b>, pick somewhere simple such as <code>C:\nexo</code> and press <b>Extract</b>. Avoid OneDrive. Don't start anything from inside the ZIP: it won't work.</li>
+<li>Open the extracted <code>nexo-core-main</code> folder. It starts in Italian: for English, set <code>setr ench_lang "en"</code> in <code>server-data\server.cfg</code> and save.</li>
+<li>Double-click <code>avvia_server.bat</code>. A window opens and guides you.</li>
+<li>Press Enter: it downloads the FiveM server from the official Cfx.re website, about 45 MB, and puts it in the right place.</li>
+<li>When it asks for the key, press Enter: the Cfx.re website opens. Sign in, name your server and press <b>Generate Key</b>. Then open the server you just created and press <b>Copy Key</b>.</li>
+<li>Go back to the window and press Enter. The key is saved for you and the server starts.</li>
+<li>Keep the window open and open the <b>NEXO Legacy - FiveM</b> icon on the Desktop: it starts FiveM and joins the server. Or open FiveM, press F8 and type:</li></ol>
+<pre><code>connect 127.0.0.1</code></pre>
+<p>From then on, just open <code>avvia_server.bat</code>. To change the key, open <code>cambia_chiave.bat</code>.</p>
+<h2>Desktop icons</h2><p>To create them, open <code>avvia_server.bat</code> once: nothing else is needed.</p><ul><li><b>Start NEXO server</b> (<b>Avvia server NEXO</b> in Italian) starts the server.</li><li><b>NEXO Legacy - FiveM</b> opens FiveM and joins the server. It appears only if FiveM is installed: if you install it later, open <code>avvia_server.bat</code> again.</li></ul><p>If you move the folder or delete the icons, open <code>avvia_server.bat</code> again and they are fixed.</p>
+<h2>If the automatic download fails</h2><p>Get the server from the <a href="https://docs.fivem.net/docs/server-download/">official page</a>: FiveM/RedM, Windows, Recommended. Next to <code>avvia_server.bat</code>, create a folder called <code>server</code> and extract everything there, so that <code>server\FXServer.exe</code> exists. Then open <code>avvia_server.bat</code> again.</p>
+<h2>Or use txAdmin</h2><p>No need to download the NEXO ZIP here: txAdmin does it for you. Download the server as above, open <code>FXServer.exe</code>, choose <b>Remote URL Template</b> and paste this address:</p>
+<pre><code>https://raw.githubusercontent.com/Nexo-Framework/nexo-core/main/txadmin/recipe.yaml</code></pre>
+<h2>Becoming an admin</h2><p>When you join, the server console shows your license. Copy it into <code>server-data\secrets.cfg</code>, remove the # in front of the line, and restart.</p>
+<pre><code>add_principal identifier.license:XXXXXXXX group.admin</code></pre>
+<h2>Two security notes</h2><ul><li><b>Never give anyone the whole server folder.</b> <code>secrets.cfg</code> holds your key, and so do the copies in <code>backups</code>.</li><li>By default only the computer hosting the server can join. To let others in, follow the "Aprire il server agli altri" section of <code>AGENTS.md</code>, which has a summary in English.</li></ul></article>
+
+<article id="first-login" lang="en" data-g="Getting started"><h1>First login and controls</h1>
+<p>After loading you enter the character room. The first time, the creator opens right away.</p>
+<p>You can have up to three characters. Money, stats, items and appearance belong to the character, not to the account. A new character starts with $500 in cash and $500 in the bank.</p>
+<h2>Controls</h2><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
+<tr><td>F5</td><td>Choose a game mode</td></tr><tr><td>F4</td><td>Full RP and Semi RP</td></tr><tr><td>F3</td><td>Phone</td></tr><tr><td>TAB or F2</td><td>Inventory; in a car, in RP, the glovebox too</td></tr><tr><td>1-5</td><td>Use the item in that inventory slot</td></tr><tr><td>E</td><td>In RP: shops, storage, houses and jobs</td></tr><tr><td>K</td><td>In RP: trunk, standing behind the car</td></tr><tr><td>T</td><td>Chat; TAB switches channel</td></tr><tr><td>ESC or P</td><td>Pause menu</td></tr><tr><td>F7</td><td>Show or hide the HUD</td></tr><tr><td>F10</td><td>Admin panel</td></tr><tr><td>Backspace</td><td>In Drift, puts the car back at the start</td></tr></tbody></table></article>
+
+<article id="configuration" lang="en" data-g="Getting started"><h1>Configuration</h1>
+<p>Almost everything is changed with text files, without compiling. After a change, restart the server or the resource involved.</p>
+<h2>Where to find things</h2><table><thead><tr><th>What you want to change</th><th>File</th></tr></thead><tbody>
+<tr><td>General settings</td><td><code>server-data/server.cfg</code></td></tr><tr><td>Who can join, and protections</td><td><code>server-data/sicurezza.cfg</code></td></tr><tr><td>Key and admins</td><td><code>server-data/secrets.cfg</code></td></tr><tr><td>Jobs, grades and pay</td><td><code>ench_jobs/config/lavori.cfg</code></td></tr><tr><td>Cars for sale</td><td><code>ench_core/data/veicoli.txt</code></td></tr><tr><td>Garages and impounds</td><td><code>ench_core/data/garage.txt</code></td></tr><tr><td>Houses</td><td><code>ench_core/data/case.txt</code></td></tr><tr><td>Gun shop prices</td><td><code>ench_core/data/armeria.txt</code></td></tr><tr><td>Clothing prices</td><td><code>ench_core/data/abbigliamento.txt</code></td></tr><tr><td>Harvesting and black market</td><td><code>ench_core/data/attivita.txt</code></td></tr><tr><td>City locations</td><td><code>ench_rp/data/citta.txt</code></td></tr></tbody></table>
+<h2>Most used server.cfg settings</h2><table><thead><tr><th>Setting</th><th>Default</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>ench_lang</code></td><td>it</td><td>Language of the whole server: <code>it</code> or <code>en</code>. In the file this line starts with <code>setr</code></td></tr>
+<tr><td><code>ench_start_cash</code></td><td>500</td><td>Cash of a new character</td></tr><tr><td><code>ench_start_bank</code></td><td>500</td><td>Bank balance of a new character</td></tr><tr><td><code>ench_garage_slots</code></td><td>4</td><td>Vehicles per character</td></tr><tr><td><code>ench_resale_percent</code></td><td>60</td><td>Percentage you get back when reselling a car</td></tr><tr><td><code>ench_food_minutes</code></td><td>90</td><td>Minutes to go from full to hungry</td></tr><tr><td><code>ench_jail_seconds</code></td><td>300</td><td>Default length of an arrest</td></tr><tr><td><code>ench_gun_license</code></td><td>no</td><td>With <code>polizia</code>, only police can buy guns</td></tr><tr><td><code>ench_wear</code></td><td>1</td><td>Weapon wear: 0 off, 2 double</td></tr></tbody></table>
+<h2>Moving a point on the map</h2><ol><li>In game, go to the right place, press F8 and type <code>pos</code>.</li><li>Copy the line into the right file.</li><li>Restart the resource, for example <code>restart ench_rp</code>.</li></ol>
+<h2>Turning off a game mode</h2><p>Put a # in front of its line in <code>server.cfg</code>.</p><pre><code># ensure ench_drift</code></pre>
+<div class="note"><p><b>Watch out for semicolons.</b> In FiveM <code>.cfg</code> files, whatever follows a semicolon is executed, even inside a comment.</p></div></article>
+
+<article id="access" lang="en" data-g="Getting started"><h1>Access and security</h1>
+<p>By default only the computer hosting the server can join. Steam and Discord are off and not needed.</p>
+<h2>Choosing who can join</h2><p>The options are in <code>sicurezza.cfg</code> and can be combined. Admins always get in, banned players never do.</p><table><thead><tr><th>Option</th><th>Effect</th></tr></thead><tbody><tr><td><code>ench_access_steam</code></td><td>Requires a linked Steam account. Turn it on together with <code>sv_enforceSteamAuth</code></td></tr><tr><td><code>ench_access_discord</code></td><td>Requires a linked Discord account</td></tr><tr><td><code>ench_access_guild</code></td><td>Only members of your Discord server; needs a bot</td></tr><tr><td><code>ench_access_roles</code></td><td>Only people with one of the chosen roles</td></tr><tr><td><code>ench_access_list</code></td><td>Only people you approve</td></tr></tbody></table>
+<p>The <code>accessi</code> console command tells you what is on and what is missing.</p>
+<h2>Anti-cheat</h2><p>This is a first phase: it limits message floods, banned models and mass object creation. It never kicks or bans on its own.</p><ul><li><code>ench_guard 0</code>: off. This is the default.</li><li><code>ench_guard 1</code>: warns only.</li><li><code>ench_guard 2</code>: blocks.</li></ul><p>It starts turned off, so it doesn't get in the way of people who are just trying things out.</p>
+<h2>Bans</h2><p>A ban covers all of a person's linked accounts and can expire. Use the F10 panel or the console.</p></article>
+
+<article id="city" lang="en" data-g="The game"><h1>Full RP and Semi RP</h1>
+<p>Same city, different rules. You enter with F4, and your money is shared between the two.</p>
+<table class="stack"><thead><tr><th></th><th>Full RP</th><th>Semi RP</th></tr></thead><tbody><tr><td>Time on the ground</td><td>30 seconds</td><td>5 seconds</td></tr><tr><td>Hospital</td><td>$100</td><td>$25</td></tr><tr><td>What you lose</td><td>Half your cash and your weapons</td><td>Nothing else</td></tr><tr><td>Pistol</td><td>$1,500</td><td>$400</td></tr></tbody></table><p>You only pay the bill if no medic arrives in time.</p>
+<h2>Storage</h2><p>Personal storage has 40 slots and 100 kg, and opens from four locations with the same contents. Coworkers share a storage at their workplace. The trunk of a rental or work car disappears with the car.</p>
+<h2>Harvesting and black market</h2><p>There is one sample illegal chain: harvest, process in a lab and sell for cash. Waiting times, hourly limits, recipes and prices are in <code>attivita.txt</code>. Thefts and robberies are not there yet.</p>
+<h2>Wear</h2><p>Every hit wears down knives and bats, and every magazine wears down the pistol. At zero you need a repair kit.</p></article>
+
+<article id="jobs" lang="en" data-g="The game"><h1>Jobs</h1>
+<p>You get hired at the job center, then go to the workplace and press E. Medic and police are by invitation only.</p>
+<table class="stack"><thead><tr><th>Job</th><th>What you do</th><th>Pay every 10 minutes</th></tr></thead><tbody><tr><td>Courier</td><td>Deliveries to shops</td><td>$30-60</td></tr><tr><td>Garbage collector</td><td>Neighborhood pickups</td><td>$30-60</td></tr><tr><td>Taxi driver</td><td>Rides with passengers</td><td>$30-60</td></tr><tr><td>Mechanic</td><td>Broken-down cars</td><td>$30-60</td></tr><tr><td>Medic</td><td>Healing and reviving</td><td>$60-120</td></tr><tr><td>Police</td><td>Arrests and fines</td><td>$110-180</td></tr></tbody></table><p>Completed tasks are paid separately.</p>
+<h2>Creating a job</h2><p>Copy a section of <code>lavori.cfg</code>, change it and type <code>restart ench_jobs</code> in the console. If there is a mistake, that job is skipped and the console tells you which line to fix.</p>
+<pre><code>[giardiniere]
+nome = Gardener
+descrizione = Mows the lawns in the city parks.
+tipo = consegne
+assunzione = libera
+sede = -265.0,-963.6,31.2
+posto_auto = -270.0,-960.0,31.0,90
+auto = mower
+icona = 478
+colore = 47
+tappe = 4
+durata = 4
+compito = Mowing
+gesto = WORLD_HUMAN_CLIPBOARD
+paga_compito = 10
+paga_fine_giro = 20
+punti = negozi
+grado = Apprentice | 30 | 0 | 0
+grado = Gardener | 45 | 10 | 30
+grado = Head gardener | 60 | 25 | nomina</code></pre>
+<p>A grade is written like this: name, pay every 10 minutes, percentage bonus on tasks, tasks needed to reach it (<code>nomina</code> means by appointment). The types are <code>consegne</code> (deliveries), <code>corse</code> (rides), <code>interventi</code> (callouts) and <code>libero</code> (free).</p>
+<h2>Job funds and invoices</h2><p>Anyone on duty can deposit into the job fund. Only the chosen grade and above can see the balance, withdraw and issue invoices. It is all managed from the Jobs app.</p>
+<h2>Police and emergency services</h2><ul><li>An officer on duty can arrest anyone within 6 meters, with a duration and a reason.</li><li>Leaving the server doesn't cancel the sentence: time stops and resumes when you return.</li><li>A fine is an invoice: it is paid from the phone and goes to the police fund.</li><li>Typing <code>/sos</code> in chat alerts the medics on duty.</li></ul></article>
+
+<article id="vehicles" lang="en" data-g="The game"><h1>Vehicles, garages and houses</h1>
+<p>You can only buy them in RP. Payment takes cash first, then the bank.</p>
+<h2>Vehicles</h2><ul><li>The catalog has 18 vehicles, from $7,500 to $100,000.</li><li>Each character can own four, with only one out at a time.</li><li>You call and park cars near a garage, with the car within 20 meters.</li><li>A car that is destroyed, or left out when you return to the lobby, goes to the impound. Getting it back costs $50.</li><li>If you disconnect, you find your car in the garage at no cost.</li><li>Reselling returns 60% of the price.</li></ul>
+<p>To add a car, write a line in <code>veicoli.txt</code>:</p><pre><code>sultan|Sultan|Karin|32000|sportive|automobile|0|0</code></pre>
+<h2>Houses</h2><p>A character has one house, rented or owned. You enter through the door into an interior separate from other players. The wardrobe has 30 slots and 80 kg, and is not emptied when the rent ends.</p>
+<table class="stack"><thead><tr><th>House</th><th>Rent</th><th>Purchase</th></tr></thead><tbody><tr><td>Studio in Strawberry</td><td>$75 for 3 days</td><td>$30,000</td></tr><tr><td>Two-room flat in Vespucci</td><td>$200 for 7 days</td><td>$55,000</td></tr><tr><td>House in Rockford Hills</td><td>$450 for 7 days</td><td>$150,000</td></tr><tr><td>Penthouse in Del Perro</td><td>$600 for 7 days</td><td>Not for sale</td></tr></tbody></table>
+<div class="note"><p>Door and interior positions are starting values and need to be checked in game.</p></div></article>
+
+<article id="phone" lang="en" data-g="The game"><h1>Phone</h1>
+<p>Open it with F3. A character's number is their code, shown in Messages and Contacts.</p>
+<ul><li><b>Messages:</b> they also reach offline players, who find them when they return. Each character keeps the last 50.</li><li><b>Contacts:</b> up to 50, with any name you like.</li><li><b>Notifications:</b> messages, invoices, salaries, impounds and house alerts.</li><li><b>Call:</b> only makes the other phone ring. Talking needs an external voice resource.</li><li><b>In RP:</b> Garage, Dealership, Invoices, House, Jobs, Police and Emergency.</li></ul>
+<p>A script can add its own app: <a href="#phone-app">here's how</a>.</p></article>
+
+<article id="modes" lang="en" data-g="The game"><h1>PvP modes and levels</h1>
+<p>Choose one with F5. Each mode is a separate resource and can be turned off on its own.</p>
+<table><thead><tr><th>Mode</th><th>How to win</th></tr></thead><tbody><tr><td>Arena</td><td>25 kills, or the best score after 10 minutes</td></tr><tr><td>Gungame</td><td>15 levels, a different weapon for each</td></tr><tr><td>Duel</td><td>One on one, first to 3 rounds</td></tr><tr><td>Drift</td><td>Points for drifting, with a personal record</td></tr><tr><td>Gang War</td><td>Two teams fight over three zones</td></tr></tbody></table>
+<h2>Experience</h2><table><thead><tr><th>Action</th><th>Points</th></tr></thead><tbody><tr><td>Kill</td><td>100, or 20 on the same person within 5 minutes</td></tr><tr><td>Arena or Gungame win</td><td>500</td></tr><tr><td>Duel win</td><td>300</td></tr><tr><td>Gang War win</td><td>400, plus 150 per captured zone</td></tr><tr><td>Time in RP</td><td>50 every 10 minutes</td></tr><tr><td>Job task</td><td>15</td></tr></tbody></table><p>The maximum level is 100. At every level you receive $10 times the level number.</p></article>
+
+<article id="commands" lang="en" data-g="Running the server"><h1>Commands and admin panel</h1>
+<p>Commands are typed in the server console. Many actions are also available in game from the F10 panel.</p>
+<p>To get replies in English, set <code>setr ench_lang "en"</code> in <code>server.cfg</code> and restart the server. The Italian command names keep working too.</p>
+<table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>serverstate</code></td><td>Server status</td></tr><tr><td><code>save</code></td><td>Saves and creates a copy of the data</td></tr><tr><td><code>money &lt;id&gt; &lt;amount&gt;</code></td><td>Gives money</td></tr><tr><td><code>give &lt;id&gt; &lt;item&gt; [quantity]</code></td><td>Gives an item</td></tr><tr><td><code>xp &lt;id&gt; &lt;points&gt;</code></td><td>Gives experience</td></tr><tr><td><code>setjob &lt;id&gt; &lt;job&gt; [grade]</code></td><td>Assigns a job; <code>none</code> removes it</td></tr><tr><td><code>release &lt;id&gt;</code></td><td>Releases from the cell</td></tr><tr><td><code>ban &lt;id or license&gt; [days] &lt;reason&gt;</code></td><td>Bans; 0 days means permanent</td></tr><tr><td><code>unban &lt;license&gt;</code></td><td>Lifts the ban</td></tr><tr><td><code>bans</code></td><td>Lists active bans</td></tr><tr><td><code>access</code></td><td>Shows the access rules</td></tr><tr><td><code>approve</code>, <code>unapprove</code>, <code>approved</code></td><td>Approve, remove and list who can join</td></tr><tr><td><code>transactions [filter] [rows]</code></td><td>Money log</td></tr><tr><td><code>actions [filter] [rows]</code></td><td>Action log</td></tr><tr><td><code>kvp</code></td><td>Measures storage size and save times</td></tr></tbody></table>
+<h2>Reports</h2><p>A player types <code>/report</code> followed by the problem. The message doesn't appear in chat: it reaches admins in the reports tab of F10.</p></article>
+
+<article id="scripts" lang="en" data-g="For developers"><h1>Using NEXO from a script</h1>
+<p>A Lua or C# resource uses NEXO from the outside, without touching its source. Exports only respond on the server side.</p>
+<pre><code>local p = exports.ench_core:GetPlayer(source)  -- nil if no character has been chosen
+if not p then return end
+print(p.name, p.job, p.grade, p.cash, p.bank)
+
+if exports.ench_core:RemoveMoney(source, 'bank', 100, 'Ticket') then
+    exports.ench_core:AddItem(source, 'water', 1)
+    exports.ench_core:Notify(source, 'ok', 'Thank you!')
+end</code></pre>
+<p><code>RemoveMoney</code> returns <code>false</code> and takes nothing if there isn't enough money.</p>
+<h2>Players, money and jobs</h2><table><thead><tr><th>Export</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>GetPlayer(id)</code>, <code>GetPlayers()</code></td><td>A player's data; list of ids with a character</td></tr><tr><td><code>GetCharacter(code)</code></td><td>A character's data, even when offline</td></tr><tr><td><code>GetMoney(id, account)</code></td><td>Balance, or -1 if not valid. Account: <code>cash</code>, <code>bank</code>, <code>society:job</code></td></tr><tr><td><code>AddMoney</code>, <code>RemoveMoney</code>, <code>SetMoney(id, account, amount, reason)</code></td><td>true or false</td></tr><tr><td><code>SetJob(id, job, grade)</code>, <code>SetDuty(id, true)</code></td><td>true or false</td></tr><tr><td><code>HasJob</code>, <code>HasGrade</code>, <code>IsBoss</code>, <code>OnDuty</code>, <code>IsPolice</code>, <code>IsAdmin</code></td><td>true or false</td></tr><tr><td><code>Notify(id, type, text)</code></td><td>Types: <code>info</code>, <code>ok</code>, <code>warn</code>, <code>error</code>, <code>money</code></td></tr><tr><td><code>LogAction(who, action, detail)</code></td><td>Writes to the action log</td></tr></tbody></table>
+<h2>Items and storage</h2><table><thead><tr><th>Export</th><th>Returns</th></tr></thead><tbody><tr><td><code>AddItem</code>, <code>RemoveItem(id, item, quantity, dataJson, slot)</code></td><td>true or false</td></tr><tr><td><code>GetItemCount(id, item)</code>, <code>GetItems(id)</code>, <code>CanCarry(id, item, quantity)</code></td><td>Quantity, bag, true or false</td></tr><tr><td><code>RegisterItem(name, label, grams, max, usable, description, image)</code></td><td>Adds an item</td></tr><tr><td><code>SetUsable(name)</code></td><td>Using it will trigger <code>nexo:useItem</code></td></tr><tr><td><code>RegisterStash(code, name, slots, grams)</code>, <code>OpenStash(id, code, name, slots, grams)</code></td><td>Creates or opens a storage</td></tr></tbody></table>
+<h2>Vehicles, houses, invoices and moderation</h2><table><thead><tr><th>Export</th><th>Returns</th></tr></thead><tbody><tr><td><code>GetVehicles(code)</code>, <code>GetVehicle(plate)</code>, <code>GetGarages()</code></td><td>Owned vehicles and garages</td></tr><tr><td><code>GetHouse(code)</code>, <code>GetHouses()</code></td><td>House contract; catalog</td></tr><tr><td><code>CreateInvoice(code, job, amount, reason, days)</code></td><td>Invoice number, 0 if the data is not valid</td></tr><tr><td><code>GetInvoices(code)</code>, <code>PayInvoice(code, id)</code></td><td>List; true or false</td></tr><tr><td><code>GetJail(id)</code></td><td>Time left, reason and officer</td></tr><tr><td><code>BanLicense(license, days, reason)</code>, <code>UnbanLicense(license)</code></td><td>true or false</td></tr></tbody></table>
+<h2>Where to start</h2><p>The project includes <code>esempio_nexo</code>, a small sample resource with comments in Italian. It is off: to try it, remove the # from <code>ensure esempio_nexo</code> in <code>server.cfg</code>.</p></article>
+
+<article id="events" lang="en" data-g="For developers"><h1>Events and state</h1>
+<p>NEXO notifies other scripts with server events that start with <code>nexo:</code>.</p>
+<pre><code>AddEventHandler('nexo:playerLoaded', function(id)
+    local p = exports.ench_core:GetPlayer(id)
+    if p then print(p.name .. ' entered the city') end
+end)</code></pre>
+<table><thead><tr><th>Event</th><th>Data</th></tr></thead><tbody><tr><td><code>nexo:playerLoaded</code></td><td>id</td></tr><tr><td><code>nexo:playerUnloaded</code></td><td>id, left</td></tr><tr><td><code>nexo:moneyChanged</code></td><td>id, account, difference, now, reason</td></tr><tr><td><code>nexo:jobChanged</code></td><td>id, job, grade</td></tr><tr><td><code>nexo:itemChanged</code></td><td>id, item, quantity, difference</td></tr><tr><td><code>nexo:useItem</code></td><td>id, item, slot, dataJson</td></tr><tr><td><code>nexo:playerDown</code></td><td>id, killer, weapon</td></tr><tr><td><code>nexo:playerRevived</code></td><td>id, medicId</td></tr><tr><td><code>nexo:playerJailed</code></td><td>id, seconds, reason, officerId</td></tr><tr><td><code>nexo:playerReleased</code></td><td>id, reason, authorId</td></tr><tr><td><code>nexo:vehicleBought</code></td><td>id, plate, model, price</td></tr><tr><td><code>nexo:vehicleImpounded</code></td><td>id, plate, model, reason, fee</td></tr><tr><td><code>nexo:invoicePaid</code></td><td>id, invoice, debtorCode, job, amount</td></tr><tr><td><code>nexo:phoneCall</code></td><td>callerCode, calledCode, callerName</td></tr></tbody></table><p>There are more for selling, calling, parking and collecting vehicles, storage, hunger and thirst, created invoices and reports.</p>
+<h2>Player State Bags</h2><p>Only the server writes them. On the client, read them with <code>LocalPlayer.state</code>.</p><table><thead><tr><th>Name</th><th>Contents</th></tr></thead><tbody><tr><td><code>cash</code>, <code>bank</code></td><td>Cash and bank</td></tr><tr><td><code>job</code>, <code>jobgrade</code>, <code>duty</code></td><td>Job, grade and duty</td></tr><tr><td><code>gamemode</code>, <code>charname</code></td><td>Game mode and character name</td></tr><tr><td><code>food</code>, <code>water</code></td><td>Hunger and thirst, 0 to 100</td></tr><tr><td><code>jail</code></td><td>true when in the cell</td></tr></tbody></table></article>
+
+<article id="phone-app" lang="en" data-g="For developers"><h1>Adding an app to the phone</h1>
+<p>It takes three steps in Lua. The phone draws a screen with a title, text and rows on its own.</p>
+<pre><code>local TOKEN = GetConvar('ench_token', '')
+
+-- 1. The app: id, name, icon, color, request, modes
+exports.ench_core:RegisterPhoneApp('my_app', 'My app', 'job', 'sky', 'myapp:card', 'rpfull,rpsemi')
+
+-- 2. The request must be announced every few seconds
+CreateThread(function()
+    while true do
+        TriggerEvent('ench_nui:l:rpcAdd', TOKEN, 'myapp:card', 1000)
+        Wait(5000)
+    end
+end)
+
+-- 3. The reply, when a player taps the app
+AddEventHandler('ench_nui:l:rpcCall', function(token, id, request, name)
+    if token ~= TOKEN or name ~= 'myapp:card' then return end
+    local p = exports.ench_core:GetPlayer(id)
+    if not p then
+        TriggerClientEvent('ench_nui:client:rpc', id, request, false, 'Character not found')
+        return
+    end
+    TriggerClientEvent('ench_nui:client:rpc', id, request, true, json.encode({
+        title = 'My app',
+        text = 'Hello ' .. p.name,
+        rows = { { label = 'Cash', value = '$ ' .. p.cash } }
+    }))
+end)</code></pre>
+<ul><li><b>Icons:</b> car, bank, shop, job, stats, board, settings, server, phone.</li><li><b>Colors:</b> emerald, rose, sky, amber, violet, slate.</li><li>The token exists only on the server. Never send it to the client.</li></ul></article>
+
+<article id="compatibility" lang="en" data-g="For developers"><h1>ESX, QBCore and Qbox scripts</h1>
+<p>NEXO can answer scripts as if it were any of the three frameworks. The bridges are written from scratch and are off by default.</p>
+<div class="note"><p><b>Not tested in game yet.</b> The tests use mock scripts and inventories, plus a real MariaDB database on a simulated FiveM. No purchased script has been tried.</p></div>
+<h2>Turning on the bridges</h2><ol><li>In <code>server.cfg</code>, remove the # from <code>exec compat.cfg</code>.</li><li>Add <code>oxmysql</code> and <code>ox_lib</code> to <code>resources/[librerie]</code> and turn them on in <code>compat.cfg</code>.</li><li>Install MariaDB, create an empty database called <code>nexo</code> and write the connection in <code>secrets.cfg</code>.</li><li>Don't install the original es_extended, qb-core or qbx_core: they share the bridges' names.</li></ol>
+<h2>Where things stand</h2><table><thead><tr><th>Part</th><th>Status</th></tr></thead><tbody><tr><td>Money, jobs and grades</td><td>Connected, tested with mock scripts</td></tr><tr><td>qs-inventory, ox_inventory, qb-inventory</td><td>Connected, tested with mock copies</td></tr><tr><td>ps, lj, codem, core and jaksam inventory</td><td>Written from the documentation, never run</td></tr><tr><td>Vehicles</td><td>Copied from NEXO to the ESX and QBCore tables, not the other way around</td></tr><tr><td>Other scripts' societies, houses, clothing and police menus</td><td>Not connected</td></tr></tbody></table></article>
+
+<article id="architecture" lang="en" data-g="For developers"><h1>How NEXO is built</h1>
+<p>The server decides, the client asks and displays. Money, items, cars and distances are always checked on the server.</p>
+<table><thead><tr><th>Resource</th><th>Role</th></tr></thead><tbody><tr><td><code>ench_core</code></td><td>Characters, money, items, vehicles, houses and saves</td></tr><tr><td><code>ench_nui</code></td><td>Every screen, chat and pause menu included</td></tr><tr><td><code>ench_loading</code></td><td>Loading screen</td></tr><tr><td><code>ench_rp</code>, <code>ench_jobs</code></td><td>City and jobs</td></tr><tr><td><code>ench_arena</code>, <code>ench_gungame</code>, <code>ench_duel</code>, <code>ench_drift</code>, <code>ench_gangwar</code></td><td>The PvP modes</td></tr><tr><td><code>ench_bridge</code> and the three bridges</td><td>Compatibility with other frameworks</td></tr></tbody></table>
+<h2>The main choices</h2><ul><li><b>C# for the logic.</b> Pure rules are separate from FiveM, so they can be tested without opening the game.</li><li><b>React and Svelte for the interface.</b> There is one open web page instead of many.</li><li><b>Data in FiveM's KVP.</b> It is the storage already built into the server, so there is no database to install.</li><li><b>Versioned formats.</b> Old saves can still be read after an update.</li><li><b>Tokens between resources.</b> A player cannot fake the server's internal events.</li></ul></article>
+
+<article id="version-0-1" lang="en" data-g="The project"><h1>NEXO 0.1 Beta: what has been done</h1>
+<p>This is the first version, still a basic one. It is for testing everything in game and improving it, and it is not the official release.</p>
+<div class="note"><p><b>How to read this page.</b> Everything below is written and has passed the automated tests. In-game testing has only just begun.</p></div>
+<h2>The foundation</h2><p>Characters, inventory, shops, storage, levels, five PvP modes, Full RP and Semi RP, five jobs, chat, phone, admin panel and bridges for other frameworks.</p>
+<h2>What was added</h2><ol class="steps">
+<li><b>Shared tools</b><span>Job accounts, money and action logs, permissions by grade, external apps on the phone.</span></li>
+<li><b>Vehicles</b><span>Dealership, garages, calling, parking, impound and resale.</span></li>
+<li><b>Economy</b><span>Job funds, automatic salaries, invoices and a boss menu.</span></li>
+<li><b>Moderation</b><span>Bans that expire, player reports, access history and a tabbed panel.</span></li>
+<li><b>Police and medics</b><span>The police job, arrests with a timed cell, fines, emergency calls and healing.</span></li>
+<li><b>Shops</b><span>Clothing with live preview, gun shops, an optional gun license and new weapons.</span></li>
+<li><b>Houses</b><span>Renting, buying, a separate interior and a wardrobe.</span></li>
+<li><b>Phone</b><span>Messages that work offline, contacts, a notification center and ringing.</span></li>
+<li><b>Activities</b><span>Harvesting, timed crafting and a black market.</span></li>
+<li><b>Access</b><span>Choosing who can join, bans across all linked accounts and the first anti-cheat phase.</span></li>
+<li><b>Italian and English</b><span>A single setting changes the language of the whole server.</span></li>
+<li><b>For developers</b><span>Guides, a sample resource and an honest compatibility table.</span></li></ol>
+<h2>How much has been tested</h2><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>Game rules</td><td>117 of 117</td></tr><tr><td>Simulated server</td><td>414 of 414</td></tr><tr><td>Bridges with mock scripts</td><td>299 of 299</td></tr><tr><td>Real MariaDB database</td><td>14 of 14</td></tr><tr><td>Simulated load</td><td>40 and 60 fake players, no errors</td></tr><tr><td>In game</td><td>First session on 25 December 2026, no problems found; full testing still to be done</td></tr></tbody></table><p>The simulated load only measures the server's work, not the network or the graphics.</p></article>
+
+<article id="fixes" lang="en" data-g="The project"><h1>Fixes and improvements</h1>
+<p>Every fix is written here, with what used to happen and what happens now.</p>
+<h2>NEXO 0.1.1 Beta, 26 December 2026</h2><ul><li><b>FiveM server:</b> on first start it downloads itself from the official website.</li><li><b>Key:</b> the window asks for it and saves it, with no files to edit.</li><li><b>Incomplete folder:</b> the window says so right away and explains what to do.</li></ul>
+<h2>Improvements after the first session</h2><p>The first in-game session, on 25 December 2026, turned up no problems. These improvements date from the same day and still have to be tested in game.</p>
+<ul><li><b>English:</b> the whole server can be used in Italian or in English.</li><li><b>F1 guide:</b> it lists the features, says where to find them and lets you mark what works and what doesn't.</li><li><b>Character creator:</b> random face, clothes and accessories, with the option to go back.</li></ul>
+<h2>Already fixed</h2><p>They pass the automated tests where those exist. They still need to be confirmed in game.</p>
+<table class="stack"><thead><tr><th>Where</th><th>Before</th><th>Now</th></tr></thead><tbody>
+<tr><td>Cell</td><td>Leaving and coming back ended the sentence</td><td>Time stops and resumes when you return</td></tr>
+<tr><td>Cell</td><td>After the first few seconds you could lose damage protection</td><td>Protection lasts until the end of the sentence</td></tr>
+<tr><td>Release</td><td>Anyone arrested at home had no correct return point</td><td>They restart from their front door</td></tr>
+<tr><td>Garage</td><td>Only the owner's position counted</td><td>The car must be within 20 meters too</td></tr>
+<tr><td>Leaving the server</td><td>A car left out went to the impound</td><td>It returns to the garage with no fee</td></tr>
+<tr><td>Airport</td><td>The impound lot didn't load</td><td>It loads, with a name of its own</td></tr>
+<tr><td>Prices</td><td>A car could cost $1,000,000 and the impound $500 or more</td><td>Cars from $7,500 to $100,000, impound $50, sandwich $2</td></tr>
+<tr><td>Salaries</td><td>The mechanic was paid every minute</td><td>Every 10 minutes, like the others</td></tr>
+<tr><td>Loading screen</td><td>The percentage could stay stuck at 2%</td><td>It always moves forward and says what is loading</td></tr>
+<tr><td>Phone</td><td>Some city apps were visible but did not open</td><td>They open</td></tr>
+<tr><td>Startup</td><td>The console showed needless warnings</td><td>Clean startup in tests</td></tr></tbody></table></article>
+
+<article id="roadmap-en" lang="en" data-g="The project"><h1>The road to 1.0</h1>
+<p>Today NEXO is at 0.1.1 Beta. It becomes 1.0, the first official release, once every module is in and confirmed in game.</p>
+<h2>What's there and what's missing</h2>
+<table class="stack"><thead><tr><th>Area</th><th>Already there</th><th>Still missing</th></tr></thead><tbody>
+<tr><td>Characters</td><td>Creator, money, inventory, levels</td><td>Nothing planned</td></tr>
+<tr><td>Jobs</td><td>Six jobs, salaries, funds, invoices</td><td>Nothing planned</td></tr>
+<tr><td>Vehicles</td><td>Dealership, garages, impound, resale</td><td>Driving school and license, fuel, accessories</td></tr>
+<tr><td>Weapons</td><td>Gun shops, wear, repairs</td><td>Accessories</td></tr>
+<tr><td>Crime</td><td>Harvesting, lab, black market</td><td>Thefts and robberies</td></tr>
+<tr><td>Houses and phone</td><td>Rent, purchase, messages, contacts, apps</td><td>Nothing planned; voice stays with an external resource</td></tr>
+<tr><td>Security</td><td>Access rules, bans, reports, anti-cheat that warns</td><td>The next two anti-cheat phases</td></tr>
+<tr><td>Languages</td><td>Italian and English across the whole server</td><td>Testing English in game</td></tr>
+<tr><td>Installation</td><td>Manual or with txAdmin, plus a guide for AI agents</td><td>Confirming it on a new computer</td></tr></tbody></table>
+<p>"Already there" means written and passed by the automated tests. In game, each part still needs to be confirmed one by one. The list of what's missing can change.</p>
+<h2>How the numbers work</h2><ol class="steps"><li><b>0.1.1 Beta</b><span>Today's version. Small fixes become 0.1.2, 0.1.3 and so on.</span></li><li><b>0.2, 0.3...</b><span>A new number for each group of modules or features.</span></li><li><b>1.0</b><span>All modules in and confirmed in game.</span></li></ol>
+<h2>The download is open</h2><p>Since 26 December 2026 you can download the Beta from <a data-ext="github">GitHub</a>, under the GPL-3.0 license. By default only the computer of whoever is trying it can join. Full in-game testing still has to be completed.</p>
+<h2>After 1.0</h2><p>Support for FiveM Enhanced.</p>
+<h2>What GPL-3.0 allows</h2><p>The core is free: anyone can use, study and modify it. Whoever distributes a modified version must share its code under the same license.</p></article>
+
+</div></div>
+
+<footer data-l="it"><div class="in join"><p>Hai una domanda o un'idea? Vieni a parlarne.</p><div><a data-ext="discord">Entra nel Discord</a><a data-ext="github">GitHub</a><a data-ext="youtube">YouTube</a><a data-ext="tiktok">TikTok</a></div></div><div class="in"><div><svg viewBox="0 -.2 37 10.4" fill="#34d399" role="img" aria-label="NEXO"><use href="#nexo"/></svg><br>Framework per FiveM Legacy, in beta.<br>Progetto indipendente, non affiliato a Cfx.re o Rockstar Games.<br>Le schermate vengono dall'anteprima dell'interfaccia, con dati di esempio.</div>
+<div><a href="#installazione">Installazione</a><a href="#script">Usare NEXO da uno script</a></div><div><a href="#versione-0-1">Versione 0.1 Beta</a><a href="#correzioni">Correzioni</a><a href="#roadmap">Verso la 1.0</a></div></div></footer>
+<footer data-l="en" lang="en" hidden><div class="in join"><p>Got a question or an idea? Come and talk about it.</p><div><a data-ext="discord">Join the Discord</a><a data-ext="github">GitHub</a><a data-ext="youtube">YouTube</a><a data-ext="tiktok">TikTok</a></div></div><div class="in"><div><svg viewBox="0 -.2 37 10.4" fill="#34d399" role="img" aria-label="NEXO"><use href="#nexo"/></svg><br>A framework for FiveM Legacy, in beta.<br>Independent project, not affiliated with Cfx.re or Rockstar Games.<br>Screenshots come from the interface preview, with sample data. They show the Italian interface.</div>
+<div><a href="#installation">Installation</a><a href="#scripts">Using NEXO from a script</a></div><div><a href="#version-0-1">Version 0.1 Beta</a><a href="#fixes">Fixes and improvements</a><a href="#roadmap-en">Road to 1.0</a></div></div></footer>
+
+<script>
+{
+// Indirizzi esterni: scrivili qui una volta sola, valgono per tutto il sito. Se uno è vuoto, il suo pulsante resta giallo.
+const LINK={zip:'https://github.com/Nexo-Framework/nexo-core/archive/refs/heads/main.zip',github:'https://github.com/Nexo-Framework/nexo-core',discord:'https://discord.gg/s47Ghp29hf',youtube:'https://www.youtube.com/@nexoframework',tiktok:'https://www.tiktok.com/@nexoframework'};
+for(const a of document.querySelectorAll('[data-ext]')){const u=LINK[a.dataset.ext];if(u){a.href=u;a.target='_blank';a.rel='noopener'}else a.append(' ',document.createElement('small'))}
+// Le pagine italiane e inglesi sono nello stesso ordine: la numero 3 in italiano corrisponde alla numero 3 in inglese.
+const $=s=>document.querySelector(s),all=[...document.querySelectorAll('article')],by={it:all.filter(p=>p.lang==='it'),en:all.filter(p=>p.lang==='en')};
+const homes={it:$('#inizio'),en:$('#home')},docs=$('#docs'),indice=$('#indice'),cerca=$('#cerca'),menu=$('#menu'),lingua=$('#lingua');
+const T={it:{apri:"Apri o chiudi l'indice",cerca:'Cerca nelle guide',vuoto:'Nessuna guida trovata. Prova una parola più breve.',copia:'Copia',fatto:'Copiato',no:'Seleziona il testo',vicine:'Pagine vicine',manca:'manca il link'},
+ en:{apri:'Open or close the index',cerca:'Search the docs',vuoto:'No page found. Try a shorter word.',copia:'Copy',fatto:'Copied',no:'Select the text',vicine:'Nearby pages',manca:'link missing'}};
+let L='it';
+const link=(id,t)=>{const a=document.createElement('a');a.href='#'+id;a.textContent=t;return a};
+const title=p=>p.querySelector('h1').textContent;
+function list(){const q=cerca.value.trim().toLowerCase();indice.replaceChildren();let g='';
+ const head=t=>{const s=document.createElement('strong');s.textContent=t;indice.append(s)};
+ for(const p of by[L]){if(q&&!p.textContent.toLowerCase().includes(q))continue;
+  if(p.dataset.g!==g)head(g=p.dataset.g);
+  const a=link(p.id,title(p));if(!p.hidden&&!docs.hidden)a.setAttribute('aria-current','page');indice.append(a)}
+ if(!indice.children.length)head(T[L].vuoto)}
+for(const l of ['it','en'])by[l].forEach((p,i)=>{const n=document.createElement('nav'),o=by[l];n.className='next';n.setAttribute('aria-label',T[l].vicine);
+ n.append(i?link(o[i-1].id,'← '+title(o[i-1])):document.createElement('span'));if(o[i+1])n.append(link(o[i+1].id,title(o[i+1])+' →'));p.append(n)});
+for(const pre of document.querySelectorAll('pre')){const w=T[pre.closest('[lang]').lang],d=document.createElement('div'),b=document.createElement('button');d.className='code';b.type='button';b.textContent=w.copia;pre.replaceWith(d);d.append(pre,b);
+ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent=w.fatto}catch{b.textContent=w.no}setTimeout(()=>b.textContent=w.copia,1800)})}
+for(const t of document.querySelectorAll('.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}
+function show(first){const id=location.hash.slice(1),p=all.find(x=>x.id===id),was=L;L=p?p.lang:id==='home'?'en':'it';const o=L==='it'?'en':'it';
+ document.documentElement.lang=L;if(was!==L)cerca.value='';
+ for(const l in homes)homes[l].hidden=!!p||l!==L;docs.hidden=!p;all.forEach(x=>x.hidden=x!==p);
+ document.querySelectorAll('a[data-l],.draft,footer').forEach(e=>e.hidden=e.dataset.l!==L);
+ document.querySelectorAll('[data-ext] small').forEach(s=>s.textContent=T[L].manca);$('#apri').textContent=T[L].apri;$('#etichetta').textContent=T[L].cerca;$('#logo').hash=homes[L].id;
+ lingua.hash=p?by[o][by[L].indexOf(p)].id:homes[o].id;lingua.textContent=o==='en'?'English':'Italiano';lingua.lang=lingua.hreflang=o;
+ const last=by[L].slice(-3);
+ document.querySelectorAll('header a[data-l]').forEach(a=>{const on=a.hash.slice(1)===id||('docs' in a.dataset&&p&&!last.includes(p));on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ menu.open=false;list();if(!first||p)scrollTo(0,0)}
+cerca.addEventListener('input',list);addEventListener('hashchange',()=>show());show(true);
+}
+</script>
+</body>
+</html>
