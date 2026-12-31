@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NEXO sito e documentazione</title>
-<meta name="claude:search" content="Sito, download e documentazione di NEXO 0.1.1 Beta, un framework gratuito per server FiveM scritto in C#. Pagina iniziale verde scuro con il logo NEXO gigante e le schermate dell'interfaccia, guide per installare e configurare, riferimento per chi scrive script, storia della prima versione, correzioni e passi verso la 1.0. In italiano e in inglese. Simile ai siti di documentazione di ESX, QBCore e Qbox.">
+<title>NEXO, framework gratuito per FiveM</title>
+<meta name="description" content="NEXO Legacy 0.2.0 Beta: framework gratuito e open source per FiveM, con RP, PvP, drift e moto. 19 modalità, senza database. Scaricalo e provalo sul tuo PC.">
+<meta property="og:title" content="NEXO, framework gratuito per FiveM"><meta property="og:description" content="19 modalità sul tuo PC, gratis e open source. RP, PvP, drift e moto."><meta property="og:type" content="website"><meta property="og:url" content="https://nexo-framework.github.io/"><meta property="og:image" content="https://nexo-framework.github.io/img/video.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#071511);--ink:light-dark(#0c1f19,#e3efea);--soft:light-dark(#4a5f57,#9db5ac);--line:light-dark(#d3dfda,#1d3a31);--panel:light-dark(#edf5f1,#0c221b);--link:light-dark(#04704f,#4fe0ac);--warn:light-dark(#fff1cc,#3a2d08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -53,6 +54,7 @@ footer .join a[href]{background:#14503e;color:#fff}footer .join a[href]:first-ch
 .video{aspect-ratio:16/9;border-radius:14px;border:2px dashed var(--soft);background:var(--panel);display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;gap:12px}
 .video svg{width:64px;height:64px}.video b{font-size:20px}
 .faq details{border-bottom:1px solid var(--line);max-width:820px}.faq summary{cursor:pointer;font-size:18px;font-weight:600;padding:16px 0;min-height:44px}.faq details p{padding-bottom:6px}
+.play{position:relative;display:block;border-radius:14px;overflow:hidden}.play svg{position:absolute;left:50%;top:70%;width:72px;height:72px;margin:-36px 0 0 -36px;filter:drop-shadow(0 6px 18px #000a);transition:transform .15s}.play:hover svg{transform:scale(1.1)}
 /* contenuto */
 h2.big{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-bottom:18px}
 .what{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px;margin-top:34px}
@@ -88,58 +90,227 @@ pre{margin:0;overflow-x:auto;background:#04110d;color:#d6efe5;padding:52px 18px 
 @media(max-width:600px){header .in{gap:4px 18px}header .dc,header .lang{order:1}header .in::after{content:"";order:1;flex-basis:100%}header a[data-l]{order:2}.go a,.go span{flex:1 1 100%;justify-content:center}.join div,.join a:first-child{width:100%}footer .join a{flex:1 1 40%;justify-content:center}footer .join a:first-child{flex-basis:100%}.what{grid-template-columns:1fr}.steps li{grid-template-columns:1fr;gap:4px}table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--soft)}}
 .side summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;background:var(--panel);border-radius:9px;padding:0 14px;margin-bottom:12px}
 @media(min-width:861px){.side details{display:none}.side details~*{display:block!important}}
+
+/* tre pagine: Nexo 6 corallo, Enhanced blu, Legacy verde */
+body{--acc:#34d399;--on:#04110d;--dim:#14503e;--deep:#07201a;--top:#04110d;--down:#0b3328}
+body[data-t=n6]{--acc:#ff5a5f;--on:#16060a;--dim:#1a3f52;--deep:#121a30;--top:#0b1020;--down:#1a2238;--link:light-dark(#b3262c,#ff8d90);--line:light-dark(#dadfe8,#263150);--panel:light-dark(#f0f2f7,#141c32);--soft:light-dark(#4d586b,#a5aec0);--ink:light-dark(#0b1020,#f5f7fa);--bg:light-dark(#fff,#0b1020)}
+body[data-t=enh]{--acc:#38bdf8;--on:#03131f;--dim:#124a72;--deep:#071c2f;--top:#040d18;--down:#0a3354;--link:light-dark(#075f95,#6bcdfb);--line:light-dark(#d1dee8,#17374f);--panel:light-dark(#edf4f9,#0b2134);--soft:light-dark(#465d6e,#9db4c5);--ink:light-dark(#0b1c29,#e4eff7);--bg:light-dark(#fff,#06131f)}
+header,footer{background:var(--top)}header a:hover,header a[aria-current]{color:var(--acc)}header a[aria-current]{box-shadow:inset 0 -3px var(--acc)}header a.logo[aria-current]{box-shadow:none}
+header .logo svg,footer svg{fill:var(--acc)}header .lang{border-color:var(--acc)}
+.draft,header a.dc,.mint,.side a[aria-current]{background:var(--acc);color:var(--on)}header a.dc:hover{background:var(--acc);filter:brightness(1.12)}
+.hero{background:linear-gradient(var(--top),var(--down))}.deep{background:var(--deep)}.deep a{color:var(--acc)}.scale b{color:var(--acc)}
+.go a{background:var(--acc);color:var(--on)}.go a+a{background:var(--dim)}footer .join a[href]{background:var(--dim)}footer .join a[href]:first-child{background:var(--acc);color:var(--on)}
+body[data-t=n6] .hero,body[data-t=n6] .deep,body[data-t=n6] footer{color:#f5f7fa}body[data-t=n6] .open p,body[data-t=n6] footer{color:#c7cedb}body[data-t=enh] .open p,body[data-t=enh] footer{color:#c0d6e6}
+body[data-t=n6] footer .join,body[data-t=enh] footer .join{border-color:var(--dim)}
+body[data-t=enh] .hero,body[data-t=enh] .deep{color:#e4eff7}body[data-t=enh] .join p{color:#e4eff7}body[data-t=n6] .join p{color:#f5f7fa}
+body[data-t=n6] header .logo svg,body[data-t=n6] footer svg{fill:#f5f7fa}body[data-t=n6] header .logo::after{content:"6";font:900 27px/1 Montserrat,Inter,sans-serif;color:#ff5a5f;margin-left:6px}
+.deep th,.deep td{border-color:color-mix(in srgb,currentColor 22%,transparent)}
+/* Nexo 6: marchio e cerchi del kit */
+.w6{font:900 clamp(64px,24vw,330px)/.86 Montserrat,Inter,sans-serif;letter-spacing:-.045em;color:#f5f7fa;white-space:nowrap;margin:0 0 .06em -.04em}.w6 b{color:#ff5a5f;font-weight:900;margin-left:.12em}
+.bar6{height:10px;border-radius:5px;background:linear-gradient(90deg,#18c9c4,#ff5a5f)}
+.rings{width:100%;max-width:430px;justify-self:end;height:auto;margin-bottom:34px}
+.open.solo{padding-bottom:20px}
+.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:30px}
+.door{border-radius:16px;padding:30px;color:#fff!important;text-decoration:none;display:flex;flex-direction:column;gap:12px;min-height:250px}.door svg{width:180px;height:auto}.door p{margin:0;color:#e2eef0}.door b{margin-top:auto}
+.door.v{background:#0b3d2f}.door.b{background:#0b3a60}.door:hover b{text-decoration:underline}
+.lost{color:var(--soft);font-size:15px}
+.disc{font-size:15px;color:var(--soft)}.disc b{color:var(--ink)}
+@media(max-width:860px){.rings{max-width:260px;justify-self:center}}
+@media(max-width:700px){.three{grid-template-columns:1fr}.door{min-height:0}}
 </style>
 </head>
-<body>
+<body data-t="leg">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <g id="nexo"><path d="M0 10V0H2.6L5.8 5.6V0H8.2V10H5.6L2.4 4.4V10Z"/><path transform="translate(9.4)" d="M0 10V0H6.8V2.3H2.5V3.9H6.2V6.1H2.5V7.7H6.8V10Z"/><path transform="translate(17.4)" d="M0 10L2.9 5 0 0H2.9L4.4 2.8 5.9 0H8.8L5.9 5 8.8 10H5.9L4.4 7.2 2.9 10Z"/><path transform="translate(27.4)" fill-rule="evenodd" d="M4.8-.1A4.8 5.1 0 1 1 4.8 10.1 4.8 5.1 0 1 1 4.8-.1ZM4.8 2.3A2.3 2.7 0 1 0 4.8 7.7 2.3 2.7 0 1 0 4.8 2.3Z"/></g><clipPath id="parte"><rect x="0" y="-1" width="3.7" height="12"/></clipPath></defs></svg>
 
 <header><nav class="in" aria-label="Principale">
-<a class="logo" id="logo" href="#inizio" aria-label="NEXO, pagina iniziale"><svg viewBox="0 -.2 37 10.4" fill="#34d399"><use href="#nexo"/></svg></a>
-<a data-l="it" data-docs href="#installazione">Documentazione</a><a data-l="it" href="#versione-0-1">Versione 0.1</a><a data-l="it" href="#correzioni">Correzioni</a><a data-l="it" href="#roadmap">Verso la 1.0</a>
-<a data-l="en" data-docs hidden href="#installation">Docs</a><a data-l="en" hidden href="#version-0-1">Version 0.1</a><a data-l="en" hidden href="#fixes">Fixes</a><a data-l="en" hidden href="#roadmap-en">Road to 1.0</a>
+<a class="logo" id="logo" href="#nexo-legacy" aria-label="NEXO, pagina iniziale"><svg viewBox="0 -.2 37 10.4"><use href="#nexo"/></svg></a>
+<a data-l="it" data-p="n6" href="#inizio">Nexo 6</a><a data-l="it" data-p="enh" href="#nexo-enhanced">Enhanced</a><a data-l="it" data-p="leg" href="#nexo-legacy">Legacy</a><a data-l="it" data-docs href="#installazione">Guide</a>
+<a data-l="en" data-p="n6" hidden href="#home">Nexo 6</a><a data-l="en" data-p="enh" hidden href="#nexo-enhanced-en">Enhanced</a><a data-l="en" data-p="leg" hidden href="#nexo-legacy-en">Legacy</a><a data-l="en" data-docs hidden href="#installation">Docs</a>
 <a class="dc" data-ext="discord">Discord</a>
 <a id="lingua" class="lang" href="#home" lang="en" hreflang="en">English</a></nav></header>
-<div class="draft" data-l="en" lang="en" hidden>NEXO 0.1.1 Beta is out: <a href="#installation">download it and try it on your computer</a></div>
-<div class="draft" data-l="it">NEXO 0.1.1 Beta è online: <a href="#installazione">scaricalo e provalo sul tuo computer</a></div>
+<div class="draft" data-l="en" lang="en" hidden>Nexo Core Legacy 0.2.0 Beta is out: <a href="#installation">download it and try it on your computer</a></div>
+<div class="draft" data-l="it">Nexo Core Legacy 0.2.0 Beta è online: <a href="#installazione">scaricalo e provalo sul tuo computer</a></div>
 
-<main id="inizio" lang="it">
+<main id="inizio" lang="it" data-t="n6" hidden>
 <section class="hero"><div class="in">
-<div class="word"><svg viewBox="0 -.2 37 10.4" role="img" aria-label="NEXO"><use href="#nexo" fill="#14503e"/><g clip-path="url(#parte)"><use href="#nexo" fill="#34d399"/></g></svg></div>
-<div class="scale"><b>0.1.1 Beta, siamo qui</b><span>1.0, prima ufficiale</span></div>
-<div class="open"><div>
-<h1>Il framework FiveM gratuito, scritto in italiano</h1>
-<p>Personaggi, soldi, lavori, polizia, case, telefono e cinque modalità PvP in un solo progetto. Parte senza database e il codice è aperto a tutti.</p>
-<div class="go"><a data-ext="zip">Scarica NEXO 0.1.1 Beta</a><a href="#installazione">Come si installa</a><a data-ext="github">Codice su GitHub</a><a data-ext="discord">Entra nel Discord</a></div></div>
-<div class="shots"><img class="a" src="img/modes.webp" width="1720" height="1176" alt="Schermata di scelta delle modalità di NEXO"><img class="b" src="img/phone.webp" width="570" height="1132" alt="Il telefono di NEXO con le sue app"></div>
+<div class="w6" role="img" aria-label="NEXO 6">NEXO<b>6</b></div><div class="bar6"></div>
+<div class="scale"><b>Progetto futuro, in preparazione</b><span>Tutto si collega.</span></div>
+<div class="open solo"><div>
+<h1>Il server RP per GTA&nbsp;6 si prepara adesso</h1>
+<p>Nexo 6 sarà il nostro server di roleplay su GTA 6. Il gioco per PC non c'è ancora, ma storia, regole, lavori e community si possono costruire da oggi.</p>
+<div class="go"><a data-ext="discord">Entra nella community</a><a href="#nexo-legacy">Prova quello che c’è oggi</a></div></div>
+<svg class="rings" viewBox="0 0 430 430" aria-hidden="true"><circle cx="215" cy="215" r="205" fill="none" stroke="#ff5a5f" stroke-width="5"/><circle cx="215" cy="215" r="150" fill="none" stroke="#18c9c4" stroke-width="4" stroke-dasharray="14 13"/><circle cx="215" cy="215" r="92" fill="#ff5a5f"/><path d="M12 300c52-22 104 22 156 0s104-22 156 0 62 14 94 0M34 336c48-20 96 20 144 0s96-20 144 0 50 12 74 0" fill="none" stroke="#18c9c4" stroke-width="7" stroke-linecap="round"/></svg>
 </div></div></section>
 
-<section class="band"><div class="in pair"><div><h2 class="big">Il tuo server in 2 minuti</h2><p>Un video breve, dal download al primo ingresso in città. È in arrivo: intanto segui la <a href="#installazione">guida di installazione</a>.</p></div>
-<div class="video"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#34d399"/><path d="M26 20v24l20-12z" fill="#04110d"/></svg><b>Il video va qui</b><span>Ancora da registrare</span></div></div></section>
+<section class="band"><div class="in"><h2 class="big">Cosa prepariamo da ora</h2>
+<div class="what">
+<div><h3>Il roleplay</h3><p>Ambientazione originale, regolamento, lavori, fazioni, polizia, medici e giustizia. Un Full RP per chi vuole una seconda vita e un Semi RP per cominciare senza impegno.</p></div>
+<div><h3>Il server</h3><p>Economia, personaggi, permessi dello staff e sicurezza. Li progettiamo come li stiamo già facendo per GTA V, così le idee sono provate prima di arrivare su GTA 6.</p></div>
+<div><h3>La community</h3><p>Le persone vengono prima del server. Chi entra ora propone idee, prova le modalità di oggi e trova già un gruppo il giorno in cui si apre.</p></div>
+</div></div></section>
+
+<section class="band deep"><div class="in"><h2 class="big">Si comincia da GTA V</h2>
+<p>Nexo 6 nasce dal lavoro sui nostri due server di oggi. Sono progetti separati, uno per ogni versione di GTA V.</p>
+<div class="three"><a class="door b" href="#nexo-enhanced"><svg viewBox="0 -.2 37 10.4" fill="#7dd3fc" aria-hidden="true"><use href="#nexo"/></svg><h3>Nexo Enhanced</h3><p>Per GTA V Enhanced. È in sviluppo e non si scarica ancora.</p><b>Vedi Nexo Enhanced</b></a>
+<a class="door v" href="#nexo-legacy"><svg viewBox="0 -.2 37 10.4" fill="#34d399" aria-hidden="true"><use href="#nexo"/></svg><h3>Nexo Legacy</h3><p>Per GTA V Legacy. La 0.2.0 Beta è gratuita e si scarica adesso.</p><b>Vedi Nexo Legacy</b></a></div></div></section>
+
+<section class="band"><div class="in"><h2 class="big">I passi, senza date promesse</h2>
+<p>GTA 6 è uscito il 19 novembre 2026 su PlayStation 5 e Xbox Series X|S. La versione PC e gli strumenti ufficiali per creare server non sono ancora stati annunciati: ogni passo dipende da loro.</p>
+<ol class="steps">
+<li><b>Adesso</b><span>Storia, regole, economia, marchio e community. Le modalità si provano su GTA V.</span></li>
+<li><b>GTA 6 su PC</b><span>Studiamo il gioco, le regole di Rockstar e cosa serve per ospitare un server.</span></li>
+<li><b>Strumenti ufficiali</b><span>Costruiamo il primo server: città, personaggi e Semi RP.</span></li>
+<li><b>Beta chiusa</b><span>Full RP completo, provato con le persone della community.</span></li>
+<li><b>Apertura</b><span>Il server apre a tutti.</span></li></ol></div></section>
+
+<section class="band deep"><div class="in pair"><div><h2 class="big">Un account per server e forum</h2>
+<p>Stiamo preparando il forum di Nexo. Ti registri una volta, colleghi il gioco con un codice e lo stesso account serve per entrare nel nostro server e per scrivere allo staff.</p></div>
+<div><h3 style="font-size:24px;margin-bottom:12px">In arrivo</h3><p style="margin:0">L'indirizzo del forum sarà qui quando è pronto. Fino ad allora non serve nessun account e il punto di ritrovo è il <a data-ext="discord">Discord</a>.</p></div></div></section>
+
+<section class="band faq"><div class="in"><h2 class="big">Domande frequenti</h2>
+<details><summary>Posso giocare a Nexo 6 adesso?</summary><p>No. Oggi puoi provare Nexo Legacy su GTA V ed entrare nella community.</p></details><details><summary>Quando apre?</summary><p>Non diamo una data. Dipende dall'arrivo di GTA 6 su PC e di strumenti ufficiali per i server.</p></details><details><summary>È un server ufficiale di Rockstar?</summary><p>No. È un progetto indipendente, non approvato né sostenuto da Rockstar Games.</p></details><details><summary>Userete mod non autorizzate?</summary><p>No. Aspettiamo la strada ufficiale. Prima di allora prepariamo tutto quello che non dipende dal gioco.</p></details><details><summary>Come posso aiutare?</summary><p>Entra nel Discord, prova Nexo Legacy e racconta che server vorresti: regole, lavori, storie.</p></details>
+<p class="disc" style="margin-top:34px"><b>NEXO 6 IS NOT APPROVED, SPONSORED, OR ENDORSED BY ROCKSTAR GAMES.</b> Grand Theft Auto e i marchi correlati appartengono ai rispettivi titolari. Nexo 6 non è affiliato a Rockstar Games, Take-Two Interactive o Cfx.re.</p>
+</div></section>
+</main>
+<main id="nexo-enhanced" lang="it" data-t="enh" hidden>
+<section class="hero"><div class="in">
+<div class="word"><svg viewBox="0 -.2 37 10.4" role="img" aria-label="NEXO Enhanced"><defs><linearGradient id="blu" x2="0" y2="1"><stop offset=".25" stop-color="#e6f6ff"/><stop offset="1" stop-color="#38a9e8"/></linearGradient></defs><use href="#nexo" fill="url(#blu)"/></svg></div>
+<div class="scale"><b>Enhanced</b><span>In sviluppo, non ancora scaricabile</span></div>
+<div class="open"><div>
+<h1>Nexo per GTA&nbsp;V Enhanced</h1>
+<p>La stessa idea di server, rifatta per la nuova versione di GTA V: roleplay e modalità PvP insieme, con codice che chiunque potrà leggere.</p>
+<div class="go"><a data-ext="discord">Segui lo sviluppo su Discord</a><a href="#nexo-legacy">Scarica Nexo Legacy</a></div></div>
+<div style="padding-bottom:44px"><img src="img/enhanced.webp" width="1280" height="720" style="border-radius:14px" alt="Schermata di caricamento di Nexo Enhanced, con il logo blu"></div>
+</div></div></section>
+
+<section class="band"><div class="in"><h2 class="big">Cosa ci sarà nel core</h2>
+<div class="what">
+<div><h3>Full RP e Semi RP</h3><p>Personaggio, inventario, soldi e banca, telefono, fame, sete e stress.</p></div>
+<div><h3>Le modalità</h3><p>Arena, Gungame, Duello, Gang War, Drift e gare, Extraction, Battle Royale, Zombie, Calcio, iPower, Aim Lab, Rush District e GTA alle origini.</p></div>
+<div><h3>Aspetto e controlli</h3><p>Creatore del personaggio, mirino personale, prima persona con il corpo visibile e sporgenza Q/E in Arena.</p></div>
+<div><h3>Codice aperto</h3><p>Nessuno script in asset escrow e nessun file protetto. La licenza sarà GPL-3.0.</p></div>
+<div><h3>Avvio con doppio clic</h3><p>Il primo avvio scarica il server ufficiale e prepara da solo il database.</p></div>
+<div><h3>Pannello admin</h3><p>Si apre in gioco con F10. Il primo che entra dal PC del server diventa il proprietario.</p></div>
+</div></div></section>
+
+<section class="band deep"><div class="in"><h2 class="big">Enhanced o Legacy?</h2>
+<p>Dipende dalla versione di GTA V che hai. I due server non sono intercambiabili. Per riconoscerli: blu è Enhanced, verde è Legacy.</p>
+<table class="stack"><thead><tr><th></th><th>Nexo Enhanced</th><th>Nexo Legacy</th></tr></thead><tbody>
+<tr><td>Gioco</td><td>GTA V Enhanced</td><td>GTA V Legacy</td></tr>
+<tr><td>Stato</td><td>In sviluppo</td><td>0.2.0 Beta, si scarica adesso</td></tr>
+<tr><td>Linguaggio</td><td>C# (.NET 10)</td><td>C# (Mono)</td></tr>
+<tr><td>Database</td><td>MariaDB, si installa da solo</td><td>Non serve</td></tr>
+<tr><td>Guide</td><td>Arrivano con la prima beta</td><td><a href="#installazione">Pronte</a></td></tr></tbody></table></div></section>
+</main>
+<main id="home" lang="en" data-t="n6" hidden>
+<section class="hero"><div class="in">
+<div class="w6" role="img" aria-label="NEXO 6">NEXO<b>6</b></div><div class="bar6"></div>
+<div class="scale"><b>Future project, in preparation</b><span>Everything connects.</span></div>
+<div class="open solo"><div>
+<h1>The GTA&nbsp;6 RP server starts taking shape now</h1>
+<p>Nexo 6 will be our roleplay server on GTA 6. The PC game isn't here yet, but the story, the rules, the jobs and the community can be built today. The community speaks Italian first.</p>
+<div class="go"><a data-ext="discord">Join the community</a><a href="#nexo-legacy-en">Try what exists today</a></div></div>
+<svg class="rings" viewBox="0 0 430 430" aria-hidden="true"><circle cx="215" cy="215" r="205" fill="none" stroke="#ff5a5f" stroke-width="5"/><circle cx="215" cy="215" r="150" fill="none" stroke="#18c9c4" stroke-width="4" stroke-dasharray="14 13"/><circle cx="215" cy="215" r="92" fill="#ff5a5f"/><path d="M12 300c52-22 104 22 156 0s104-22 156 0 62 14 94 0M34 336c48-20 96 20 144 0s96-20 144 0 50 12 74 0" fill="none" stroke="#18c9c4" stroke-width="7" stroke-linecap="round"/></svg>
+</div></div></section>
+
+<section class="band"><div class="in"><h2 class="big">What we are preparing now</h2>
+<div class="what">
+<div><h3>The roleplay</h3><p>An original setting, rules, jobs, factions, police, medics and courts. A Full RP for those who want a second life and a Semi RP to start casually.</p></div>
+<div><h3>The server</h3><p>Economy, characters, staff permissions and security. We design them the way we already do for GTA V, so the ideas are tested before they reach GTA 6.</p></div>
+<div><h3>The community</h3><p>People come before the server. Those who join now suggest ideas, try today’s modes and already have a group on the day it opens.</p></div>
+</div></div></section>
+
+<section class="band deep"><div class="in"><h2 class="big">It starts on GTA V</h2>
+<p>Nexo 6 grows out of our two servers of today. They are separate projects, one for each version of GTA V.</p>
+<div class="three"><a class="door b" href="#nexo-enhanced-en"><svg viewBox="0 -.2 37 10.4" fill="#7dd3fc" aria-hidden="true"><use href="#nexo"/></svg><h3>Nexo Enhanced</h3><p>For GTA V Enhanced. In development, not available to download yet.</p><b>See Nexo Enhanced</b></a>
+<a class="door v" href="#nexo-legacy-en"><svg viewBox="0 -.2 37 10.4" fill="#34d399" aria-hidden="true"><use href="#nexo"/></svg><h3>Nexo Legacy</h3><p>For GTA V Legacy. The 0.2.0 Beta is free and available now.</p><b>See Nexo Legacy</b></a></div></div></section>
+
+<section class="band"><div class="in"><h2 class="big">The steps, with no promised dates</h2>
+<p>GTA 6 came out on 19 November 2026 on PlayStation 5 and Xbox Series X|S. A PC version and official tools to create servers have not been announced yet: every step depends on them.</p>
+<ol class="steps">
+<li><b>Now</b><span>Story, rules, economy, brand and community. Modes are tested on GTA V.</span></li>
+<li><b>GTA 6 on PC</b><span>We study the game, Rockstar’s rules and what hosting a server requires.</span></li>
+<li><b>Official tools</b><span>We build the first server: city, characters and Semi RP.</span></li>
+<li><b>Closed beta</b><span>The complete Full RP, tested with people from the community.</span></li>
+<li><b>Opening</b><span>The server opens to everyone.</span></li></ol></div></section>
+
+<section class="band deep"><div class="in pair"><div><h2 class="big">One account for server and forum</h2>
+<p>We are preparing the Nexo forum. You sign up once, link the game with a code, and the same account lets you into our server and lets you write to the staff.</p></div>
+<div><h3 style="font-size:24px;margin-bottom:12px">Coming soon</h3><p style="margin:0">The forum address will appear here when it is ready. Until then no account is needed, and the place to meet is <a data-ext="discord">Discord</a>.</p></div></div></section>
+
+<section class="band faq"><div class="in"><h2 class="big">Frequently asked questions</h2>
+<details><summary>Can I play Nexo 6 now?</summary><p>No. Today you can try Nexo Legacy on GTA V and join the community.</p></details><details><summary>When does it open?</summary><p>We don't give a date. It depends on GTA 6 coming to PC and on official tools for servers.</p></details><details><summary>Is it an official Rockstar server?</summary><p>No. It is an independent project, neither approved nor supported by Rockstar Games.</p></details><details><summary>Will you use unauthorized mods?</summary><p>No. We are waiting for the official route. Until then we prepare everything that doesn't depend on the game.</p></details><details><summary>How can I help?</summary><p>Join the Discord, try Nexo Legacy and tell us what server you would like: rules, jobs, stories.</p></details>
+<p class="disc" style="margin-top:34px"><b>NEXO 6 IS NOT APPROVED, SPONSORED, OR ENDORSED BY ROCKSTAR GAMES.</b> Grand Theft Auto and related marks belong to their respective owners. Nexo 6 is not affiliated with Rockstar Games, Take-Two Interactive or Cfx.re.</p>
+</div></section>
+</main>
+<main id="nexo-enhanced-en" lang="en" data-t="enh" hidden>
+<section class="hero"><div class="in">
+<div class="word"><svg viewBox="0 -.2 37 10.4" role="img" aria-label="NEXO Enhanced"><defs><linearGradient id="blu2" x2="0" y2="1"><stop offset=".25" stop-color="#e6f6ff"/><stop offset="1" stop-color="#38a9e8"/></linearGradient></defs><use href="#nexo" fill="url(#blu2)"/></svg></div>
+<div class="scale"><b>Enhanced</b><span>In development, not downloadable yet</span></div>
+<div class="open"><div>
+<h1>Nexo for GTA&nbsp;V Enhanced</h1>
+<p>The same server idea, rebuilt for the new version of GTA V: roleplay and PvP modes together, with code that anyone will be able to read.</p>
+<div class="go"><a data-ext="discord">Follow the development on Discord</a><a href="#nexo-legacy-en">Get Nexo Legacy</a></div></div>
+<div style="padding-bottom:44px"><img src="img/enhanced.webp" width="1280" height="720" style="border-radius:14px" alt="Nexo Enhanced loading screen with the blue logo, in Italian"></div>
+</div></div></section>
+
+<section class="band"><div class="in"><h2 class="big">What the core will include</h2>
+<div class="what">
+<div><h3>Full RP and Semi RP</h3><p>Character, inventory, cash and bank, phone, hunger, thirst and stress.</p></div>
+<div><h3>The modes</h3><p>Arena, Gungame, Duel, Gang War, Drift and races, Extraction, Battle Royale, Zombie, Football, iPower, Aim Lab, Rush District and top-down GTA.</p></div>
+<div><h3>Look and controls</h3><p>Character creator, personal crosshair, first person with a visible body, and Q/E leaning in Arena.</p></div>
+<div><h3>Open code</h3><p>No asset escrow scripts and no protected files. The license will be GPL-3.0.</p></div>
+<div><h3>Double-click start</h3><p>The first start downloads the official server and sets up the database by itself.</p></div>
+<div><h3>Admin panel</h3><p>It opens in game with F10. The first player joining from the server PC becomes the owner.</p></div>
+</div></div></section>
+
+<section class="band deep"><div class="in"><h2 class="big">Enhanced or Legacy?</h2>
+<p>It depends on which version of GTA V you have. The two servers are not interchangeable. To tell them apart: blue is Enhanced, green is Legacy.</p>
+<table class="stack"><thead><tr><th></th><th>Nexo Enhanced</th><th>Nexo Legacy</th></tr></thead><tbody>
+<tr><td>Game</td><td>GTA V Enhanced</td><td>GTA V Legacy</td></tr>
+<tr><td>Status</td><td>In development</td><td>0.2.0 Beta, available now</td></tr>
+<tr><td>Language</td><td>C# (.NET 10)</td><td>C# (Mono)</td></tr>
+<tr><td>Database</td><td>MariaDB, set up automatically</td><td>Not needed</td></tr>
+<tr><td>Docs</td><td>Coming with the first beta</td><td><a href="#installation">Ready</a></td></tr></tbody></table></div></section>
+</main>
+<main id="nexo-legacy" lang="it" data-t="leg">
+<section class="hero"><div class="in">
+<div class="word"><svg viewBox="0 -.2 37 10.4" role="img" aria-label="NEXO"><use href="#nexo" fill="#14503e"/><g clip-path="url(#parte)"><use href="#nexo" fill="#34d399"/></g></svg></div>
+<div class="scale"><b>Legacy 0.2.0 Beta, siamo qui</b><span>1.0, prima ufficiale</span></div>
+<div class="open"><div>
+<h1>Il framework gratuito per FiveM Legacy, scritto in italiano</h1>
+<p>Personaggi, soldi, lavori, polizia, case, telefono e 17 modalità tra PvP, gare e sopravvivenza in un solo progetto. Parte senza database e il codice è aperto a tutti.</p>
+<div class="go"><a data-ext="zip">Scarica Nexo Legacy 0.2.0 Beta</a><a href="#installazione">Come si installa</a><a data-ext="github">Codice su GitHub</a><a data-ext="discord">Entra nel Discord</a></div></div>
+<div class="shots"><img class="a" src="img/modes.webp" width="1760" height="974" alt="Schermata di scelta delle modalità di NEXO"><img class="b" src="img/phone.webp" width="440" height="909" alt="Il telefono di NEXO con le sue app"></div>
+</div></div></section>
+
+<section class="band"><div class="in pair"><div><h2 class="big">NEXO in 2 minuti</h2><p>Menu, 19 modalità, drift con cambio manuale o automatico, moto e gamepad, in un video solo.</p><p>Per installarlo guarda i video brevi: <a href="https://www.youtube.com/shorts/7dn3vHD-r4g" target="_blank" rel="noopener">con doppio clic</a> o <a href="https://www.youtube.com/shorts/1aYanK2ijf8" target="_blank" rel="noopener">con txAdmin</a>. C'è anche la <a href="#installazione">guida scritta</a>.</p></div>
+<a class="play" href="https://www.youtube.com/watch?v=5T_m8M8kcbY" target="_blank" rel="noopener" aria-label="Guarda il video di presentazione su YouTube"><img src="img/video.jpg" width="1280" height="720" alt=""><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#34d399"/><path d="M26 20v24l20-12z" fill="#04110d"/></svg></a></div></section>
 
 <section class="band"><div class="in"><h2 class="big">Cosa trovi già nel core</h2>
 <p>Ogni parte si configura con file di testo. Le modalità sono risorse separate: se una non ti serve, la spegni con un cancelletto.</p>
 <div class="what">
-<div><h3>Personaggi e soldi</h3><p>Tre personaggi a testa, creatore dell'aspetto, contanti, banca e un registro di ogni movimento.</p></div>
+<div><h3>Personaggi e soldi</h3><p>Tre personaggi a testa, creatore con 567 tatuaggi, contanti, banca e un registro di ogni movimento.</p></div>
 <div><h3>Sei lavori</h3><p>Corriere, netturbino, tassista, meccanico, medico e polizia, con gradi, stipendi, cassa e fatture.</p></div>
 <div><h3>Veicoli e garage</h3><p>Concessionario, garage, sequestro e rivendita. Baule e cruscotto restano legati alla targa.</p></div>
 <div><h3>Case e negozi</h3><p>Affitto o acquisto, armadio personale, abbigliamento con prova dal vivo e armerie.</p></div>
 <div><h3>Telefono</h3><p>Messaggi anche a chi è offline, rubrica, notifiche e app aggiunte dai tuoi script.</p></div>
-<div><h3>Cinque modalità PvP</h3><p>Arena, Gungame, Duello, Drift e Gang War, con livelli, classifiche e premi.</p></div>
+<div><h3>17 modalità oltre all'RP</h3><p>Arena, PvP a squadre, Gang War, Battle Royale, Zombie, Drift, gare in moto, calcio e altre. <a href="#modalita">Vedi l'elenco</a>.</p></div>
 </div></div></section>
 
 <section class="band deep"><div class="in pair"><div><h2 class="big">Due città, due modi di giocare</h2>
-<p>Full RP e Semi RP usano gli stessi luoghi con regole diverse. Nel Full RP, se nessun medico arriva in 30 secondi, paghi l'ospedale 100 $ e perdi metà dei contanti e le armi. Nel Semi RP torni in gioco dopo 5 secondi e paghi 25 $.</p><p><a href="#citta">Come funziona l'RP</a></p></div>
-<img src="img/rp.webp" width="1640" height="928" alt="Confronto tra le regole di Full RP e Semi RP"></div></section>
+<p>Full RP e Semi RP usano gli stessi luoghi con regole diverse. Nel Full RP, se nessun medico arriva in 30 secondi, paghi l'ospedale 100 $ e perdi metà dei contanti e le armi. Nel Semi RP torni in gioco dopo 5 secondi e paghi 25&nbsp;$.</p><p><a href="#citta">Come funziona l'RP</a></p></div>
+<img src="img/rp.webp" width="1640" height="972" alt="Confronto tra le regole di Full RP e Semi RP"></div></section>
 
 <section class="band mint"><div class="in"><h2 class="big">Provato in automatico, ora tocca al gioco</h2>
-<div class="nums"><div><b>117</b>prove sulle regole</div><div><b>414</b>prove su un server simulato</div><div><b>299</b>prove con script ESX, QBCore e Qbox finti</div><div><b>14</b>prove con un database MariaDB vero</div></div>
-<p>Sono tutte superate. La prima entrata in gioco è del 25 dicembre 2026 e non ha mostrato problemi, solo idee per migliorare. Il collaudo completo in gioco è ancora da fare. <a href="#roadmap">Cosa c'è e cosa manca</a></p></div></section>
+<div class="nums"><div><b>716</b>prove sulle regole e su un server simulato</div><div><b>299</b>prove con script ESX, QBCore e Qbox finti</div><div><b>19</b>modalità, RP compreso</div><div><b>0</b>database da installare</div></div>
+<p>Le prove automatiche sono tutte superate. Molte novità della 0.2.0 vanno ancora provate in gioco con più persone. <a href="#roadmap">Cosa c'è e cosa manca</a></p></div></section>
 
 <section class="band"><div class="in"><h2 class="big">Accanto a ESX, QBCore e Qbox</h2>
 <p>Gli altri hanno anni di uso reale e una grande comunità. NEXO è appena nato e punta su un avvio più semplice.</p>
 <table class="stack"><thead><tr><th></th><th>ESX</th><th>QBCore</th><th>Qbox</th><th class="nx">NEXO</th></tr></thead><tbody>
-<tr><td>Versione del core</td><td>1.16.3</td><td>1.3.0</td><td>1.24.1</td><td class="nx">0.1.1 Beta</td></tr>
+<tr><td>Versione del core</td><td>1.16.3</td><td>1.3.0</td><td>1.24.1</td><td class="nx">0.2.0 Beta</td></tr>
 <tr><td>Linguaggio</td><td>Lua</td><td>Lua</td><td>Lua</td><td class="nx">C#</td></tr>
 <tr><td>Database</td><td>Serve, con oxmysql</td><td>Serve, con oxmysql</td><td>Serve, con oxmysql</td><td class="nx">Facoltativo, solo per script di altri</td></tr>
 <tr><td>Licenza</td><td>GPL-3.0</td><td>GPL-3.0</td><td>GPL-3.0</td><td class="nx">GPL-3.0</td></tr>
@@ -147,7 +318,7 @@ pre{margin:0;overflow-x:auto;background:#04110d;color:#d6efe5;padding:52px 18px 
 </tbody></table>
 <p>Dati letti il 25 dicembre 2026 dai repository di <a href="https://github.com/esx-framework/esx_core">ESX</a>, <a href="https://github.com/qbcore-framework/qb-core">QBCore</a> e <a href="https://github.com/Qbox-project/qbx_core">Qbox</a>.</p></div></section>
 
-<section class="band deep"><div class="in pair"><img src="img/inventory.webp" width="1744" height="904" alt="Inventario di NEXO con il dettaglio di un oggetto"><div><h2 class="big">L'obiettivo: il tuo server con un agente IA</h2>
+<section class="band deep"><div class="in pair"><img src="img/inventory.webp" width="1744" height="967" alt="Inventario di NEXO con zaino, tasche ed equipaggiamento"><div><h2 class="big">L'obiettivo: il tuo server con un agente IA</h2>
 <p>Scarichi il core, dici all'agente che server vuoi e lui parte da una base già pronta e documentata. La guida per l'agente è già nella cartella: digli di leggere <code style="background:#14503e">AGENTS.md</code>. La chiave del server scrivila tu nel file, mai in chat.</p><p><a href="#roadmap">I passi verso la 1.0</a></p></div></div></section>
 <section class="band faq"><div class="in"><h2 class="big">Domande frequenti</h2>
 <details><summary>NEXO è gratis?</summary><p>Sì. Il core è gratis, con licenza GPL-3.0: puoi usarlo, studiarlo e modificarlo.</p></details>
@@ -155,49 +326,50 @@ pre{margin:0;overflow-x:auto;background:#04110d;color:#d6efe5;padding:52px 18px 
 <details><summary>Cosa serve per provarlo?</summary><p>Un computer Windows, GTA V Legacy, FiveM normale e una chiave gratuita di Cfx.re. I passi sono nella guida di <a href="#installazione">installazione</a>.</p></details>
 <details><summary>Serve un database?</summary><p>No, NEXO salva i dati da solo. Un database MariaDB serve solo per gli script di altri che lo richiedono.</p></details>
 <details><summary>Funzionano gli script per ESX, QBCore e Qbox?</summary><p>Ci sono ponti per tutti e tre, provati con script finti. Con gli script veri, in gioco, vanno ancora provati. Leggi la pagina sulla <a href="#compatibilita">compatibilità</a>.</p></details>
+<details><summary>Le mappe con interni speciali sono comprese?</summary><p>No. Cyber Bar, Internet Coffee e RB Ring sono di altri autori: si scaricano dalle loro pagine. Nel core ci sono solo le nostre parti, con <a href="https://github.com/Nexo-Framework/nexo-core/blob/main/docs/MAPPE.md">crediti e istruzioni</a>.</p></details>
 <details><summary>Devo saper programmare?</summary><p>Per cambiare prezzi, lavori e luoghi bastano file di testo. Per aggiungere funzioni nuove serve uno script. Se ti fai aiutare da un agente IA, la sua guida è il file <code>AGENTS.md</code> nella cartella.</p></details>
-<details><summary>Funziona con FiveM Enhanced?</summary><p>No, per ora solo con FiveM Legacy. Il supporto a Enhanced è previsto dopo la 1.0.</p></details>
+<details><summary>Funziona con FiveM Enhanced?</summary><p>Questo core no, è solo per Legacy. Per GTA V Enhanced stiamo preparando un progetto separato: <a href="#nexo-enhanced">Nexo Enhanced</a>.</p></details>
 <details><summary>L'interfaccia è anche in inglese?</summary><p>Sì. Con una riga di configurazione tutto il server passa in inglese: interfaccia, messaggi e comandi. In gioco va ancora provato. Le schermate del sito sono in italiano.</p></details>
 </div></section>
 </main>
 
-<main id="home" lang="en" hidden>
+<main id="nexo-legacy-en" lang="en" data-t="leg" hidden>
 <section class="hero"><div class="in">
 <div class="word"><svg viewBox="0 -.2 37 10.4" role="img" aria-label="NEXO"><use href="#nexo" fill="#14503e"/><g clip-path="url(#parte)"><use href="#nexo" fill="#34d399"/></g></svg></div>
-<div class="scale"><b>0.1.1 Beta, we are here</b><span>1.0, first official release</span></div>
+<div class="scale"><b>Legacy 0.2.0 Beta, we are here</b><span>1.0, first official release</span></div>
 <div class="open"><div>
-<h1>The free FiveM framework with RP and PvP built in</h1>
-<p>Characters, money, jobs, police, housing, a phone and five PvP modes in a single project. It runs without a database, and the code is open to everyone.</p>
-<div class="go"><a data-ext="zip">Download NEXO 0.1.1 Beta</a><a href="#installation">How to install</a><a data-ext="github">Code on GitHub</a><a data-ext="discord">Join the Discord</a></div></div>
-<div class="shots"><img class="a" src="img/modes.webp" width="1720" height="1176" alt="NEXO game mode selection screen, in Italian"><img class="b" src="img/phone.webp" width="570" height="1132" alt="The NEXO phone and its apps, in Italian"></div>
+<h1>The free FiveM Legacy framework with RP and PvP built in</h1>
+<p>Characters, money, jobs, police, housing, a phone and 17 more modes, from PvP to races and survival, in a single project. It runs without a database, and the code is open to everyone.</p>
+<div class="go"><a data-ext="zip">Download Nexo Legacy 0.2.0 Beta</a><a href="#installation">How to install</a><a data-ext="github">Code on GitHub</a><a data-ext="discord">Join the Discord</a></div></div>
+<div class="shots"><img class="a" src="img/modes.webp" width="1760" height="974" alt="NEXO game mode selection screen, in Italian"><img class="b" src="img/phone.webp" width="440" height="909" alt="The NEXO phone and its apps, in Italian"></div>
 </div></div></section>
 
-<section class="band"><div class="in pair"><div><h2 class="big">Your server in 2 minutes</h2><p>A short video, from the download to your first steps in the city. It is on the way: for now, follow the <a href="#installation">installation guide</a>.</p></div>
-<div class="video"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#34d399"/><path d="M26 20v24l20-12z" fill="#04110d"/></svg><b>The video goes here</b><span>Not recorded yet</span></div></div></section>
+<section class="band"><div class="in pair"><div><h2 class="big">NEXO in 2 minutes</h2><p>Menus, 19 modes, drifting with manual or automatic gears, motorbikes and gamepad, in a single video (in Italian).</p><p>To install it, watch the short videos in Italian: <a href="https://www.youtube.com/shorts/7dn3vHD-r4g" target="_blank" rel="noopener">double-click</a> or <a href="https://www.youtube.com/shorts/1aYanK2ijf8" target="_blank" rel="noopener">txAdmin</a>. There is a <a href="#installation">written guide</a> too.</p></div>
+<a class="play" href="https://www.youtube.com/watch?v=5T_m8M8kcbY" target="_blank" rel="noopener" aria-label="Watch the presentation video on YouTube"><img src="img/video.jpg" width="1280" height="720" alt=""><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#34d399"/><path d="M26 20v24l20-12z" fill="#04110d"/></svg></a></div></section>
 
 <section class="band"><div class="in"><h2 class="big">What the core already includes</h2>
 <p>Every part is configured with text files. Game modes are separate resources: if you don't need one, comment out its line.</p>
 <div class="what">
-<div><h3>Characters and money</h3><p>Three characters each, an appearance creator, cash, bank and a log of every transaction.</p></div>
+<div><h3>Characters and money</h3><p>Three characters each, a creator with 567 tattoos, cash, bank and a log of every transaction.</p></div>
 <div><h3>Six jobs</h3><p>Courier, garbage collector, taxi driver, mechanic, medic and police, with grades, salaries, job funds and invoices.</p></div>
 <div><h3>Vehicles and garages</h3><p>Dealership, garages, impound and resale. Trunk and glovebox stay tied to the plate.</p></div>
 <div><h3>Housing and shops</h3><p>Rent or buy, a personal wardrobe, clothing with live preview, and gun shops.</p></div>
 <div><h3>Phone</h3><p>Messages that reach offline players, contacts, notifications and apps added by your scripts.</p></div>
-<div><h3>Five PvP modes</h3><p>Arena, Gungame, Duel, Drift and Gang War, with levels, leaderboards and rewards.</p></div>
+<div><h3>17 modes besides RP</h3><p>Arena, team PvP, Gang War, Battle Royale, Zombie, Drift, motorbike races, football and more. <a href="#modes">See the list</a>.</p></div>
 </div></div></section>
 
 <section class="band deep"><div class="in pair"><div><h2 class="big">Two cities, two ways to play</h2>
 <p>Full RP and Semi RP share the same places under different rules. In Full RP, if no medic arrives within 30 seconds, you pay the hospital $100 and lose half your cash and your weapons. In Semi RP you are back after 5 seconds and pay $25.</p><p><a href="#city">How roleplay works</a></p></div>
-<img src="img/rp.webp" width="1640" height="928" alt="Full RP and Semi RP rules side by side, in Italian"></div></section>
+<img src="img/rp.webp" width="1640" height="972" alt="Full RP and Semi RP rules side by side, in Italian"></div></section>
 
 <section class="band mint"><div class="in"><h2 class="big">Tested automatically, now it's the game's turn</h2>
-<div class="nums"><div><b>117</b>tests on the rules</div><div><b>414</b>tests on a simulated server</div><div><b>299</b>tests with mock ESX, QBCore and Qbox scripts</div><div><b>14</b>tests with a real MariaDB database</div></div>
-<p>All of them pass. The first in-game session was on 25 December 2026 and turned up no problems, only ideas for improvement. Full in-game testing is still to be done. <a href="#roadmap-en">What's there and what's missing</a></p></div></section>
+<div class="nums"><div><b>716</b>tests on the rules and a simulated server</div><div><b>299</b>tests with mock ESX, QBCore and Qbox scripts</div><div><b>19</b>modes, RP included</div><div><b>0</b>databases to install</div></div>
+<p>All automated tests pass. Many 0.2.0 features still need in-game testing with several players. <a href="#roadmap-en">What's there and what's missing</a></p></div></section>
 
 <section class="band"><div class="in"><h2 class="big">Next to ESX, QBCore and Qbox</h2>
 <p>The others have years of real use and large communities. NEXO is brand new and aims for a simpler start.</p>
 <table class="stack"><thead><tr><th></th><th>ESX</th><th>QBCore</th><th>Qbox</th><th class="nx">NEXO</th></tr></thead><tbody>
-<tr><td>Core version</td><td>1.16.3</td><td>1.3.0</td><td>1.24.1</td><td class="nx">0.1.1 Beta</td></tr>
+<tr><td>Core version</td><td>1.16.3</td><td>1.3.0</td><td>1.24.1</td><td class="nx">0.2.0 Beta</td></tr>
 <tr><td>Language</td><td>Lua</td><td>Lua</td><td>Lua</td><td class="nx">C#</td></tr>
 <tr><td>Database</td><td>Required, with oxmysql</td><td>Required, with oxmysql</td><td>Required, with oxmysql</td><td class="nx">Optional, only for third-party scripts</td></tr>
 <tr><td>License</td><td>GPL-3.0</td><td>GPL-3.0</td><td>GPL-3.0</td><td class="nx">GPL-3.0</td></tr>
@@ -205,7 +377,7 @@ pre{margin:0;overflow-x:auto;background:#04110d;color:#d6efe5;padding:52px 18px 
 </tbody></table>
 <p>Data read on 25 December 2026 from the <a href="https://github.com/esx-framework/esx_core">ESX</a>, <a href="https://github.com/qbcore-framework/qb-core">QBCore</a> and <a href="https://github.com/Qbox-project/qbx_core">Qbox</a> repositories.</p></div></section>
 
-<section class="band deep"><div class="in pair"><img src="img/inventory.webp" width="1744" height="904" alt="NEXO inventory with item details, in Italian"><div><h2 class="big">The goal: your own server with an AI agent</h2>
+<section class="band deep"><div class="in pair"><img src="img/inventory.webp" width="1744" height="967" alt="NEXO inventory with backpack, pockets and equipment, in Italian"><div><h2 class="big">The goal: your own server with an AI agent</h2>
 <p>You download the core, tell the agent what server you want, and it starts from a base that is ready and documented. The agent guide is already in the folder: tell it to read <code style="background:#14503e">AGENTS.md</code>. Type the server key into the file yourself, never in the chat.</p><p><a href="#roadmap-en">The steps to 1.0</a></p></div></div></section>
 <section class="band faq"><div class="in"><h2 class="big">Frequently asked questions</h2>
 <details><summary>Is NEXO free?</summary><p>Yes. The core is free, under the GPL-3.0 license: you can use, study and modify it.</p></details>
@@ -213,8 +385,9 @@ pre{margin:0;overflow-x:auto;background:#04110d;color:#d6efe5;padding:52px 18px 
 <details><summary>What do I need to try it?</summary><p>A Windows computer, GTA V Legacy, regular FiveM and a free Cfx.re key. The steps are in the <a href="#installation">installation</a> guide.</p></details>
 <details><summary>Do I need a database?</summary><p>No, NEXO saves its own data. A MariaDB database is only needed for third-party scripts that require one.</p></details>
 <details><summary>Do ESX, QBCore and Qbox scripts work?</summary><p>There are bridges for all three, tested with mock scripts. Real scripts still have to be tested in game. See the <a href="#compatibility">compatibility</a> page.</p></details>
+<details><summary>Are the special interior maps included?</summary><p>No. Cyber Bar, Internet Coffee and RB Ring were made by other authors: download them from their pages. The core only includes our own parts, with <a href="https://github.com/Nexo-Framework/nexo-core/blob/main/docs/MAPPE.md">credits and instructions</a>.</p></details>
 <details><summary>Do I need to know how to code?</summary><p>Text files are enough to change prices, jobs and places. New features need a script. If an AI agent is helping you, its guide is the <code>AGENTS.md</code> file in the folder.</p></details>
-<details><summary>Does it work with FiveM Enhanced?</summary><p>No, only FiveM Legacy for now. Enhanced support is planned for after 1.0.</p></details>
+<details><summary>Does it work with FiveM Enhanced?</summary><p>Not this core, it is Legacy only. For GTA V Enhanced we are preparing a separate project: <a href="#nexo-enhanced-en">Nexo Enhanced</a>.</p></details>
 <details><summary>Is the interface available in English?</summary><p>Yes. One configuration line switches the whole server to English: interface, messages and commands. It still has to be tested in game. The screenshots on this site are in Italian.</p></details>
 </div></section>
 </main>
@@ -234,10 +407,10 @@ pre{margin:0;overflow-x:auto;background:#04110d;color:#d6efe5;padding:52px 18px 
 <li>Premi Invio: scarica da solo il server FiveM dal sito ufficiale di Cfx.re, circa 45 MB, e lo mette al posto giusto.</li>
 <li>Quando chiede la chiave premi Invio: si apre il sito di Cfx.re. Entra, dai un nome al server e premi <b>Generate Key</b>. Poi apri il server appena creato e premi <b>Copy Key</b>.</li>
 <li>Torna nella finestra e premi Invio. La chiave si salva da sola e il server parte.</li>
-<li>Lascia aperta la finestra e apri l'icona <b>NEXO Legacy - FiveM</b> sul Desktop: avvia FiveM ed entra nel server. In alternativa apri FiveM, premi F8 e scrivi:</li></ol>
+<li>Lascia aperta la finestra e apri <b>NEXO Core Legacy - FiveM</b> nella cartella del server: avvia FiveM ed entra nel server. In alternativa apri FiveM, premi F8 e scrivi:</li></ol>
 <pre><code>connect 127.0.0.1</code></pre>
 <p>Dalla volta dopo basta aprire <code>avvia_server.bat</code>. Per cambiare la chiave apri <code>cambia_chiave.bat</code>.</p>
-<h2>Icone sul Desktop</h2><p>Per crearle apri una volta <code>avvia_server.bat</code>: non serve altro.</p><ul><li><b>Avvia server NEXO</b> avvia il server.</li><li><b>NEXO Legacy - FiveM</b> apre FiveM ed entra nel server. Compare solo se FiveM è installato: se lo installi dopo, riapri <code>avvia_server.bat</code>.</li></ul><p>Se sposti la cartella o cancelli le icone, riapri <code>avvia_server.bat</code> e tornano a posto.</p>
+<h2>Le icone</h2><p>Per crearle apri una volta <code>avvia_server.bat</code>: non serve altro.</p><ul><li><b>Avvia Nexo Core Legacy</b>, sul Desktop, avvia il server. Se la cancelli non torna: per riaverla apri <code>prepara_server.bat</code>.</li><li><b>NEXO Core Legacy - FiveM</b>, nella cartella del server, apre FiveM ed entra nel server. Compare solo se FiveM è installato: se lo installi dopo, riapri <code>avvia_server.bat</code>.</li></ul>
 <h2>Se il download automatico non riesce</h2><p>Scarica il server dalla <a href="https://docs.fivem.net/docs/server-download/">pagina ufficiale</a>: FiveM/RedM, Windows, Recommended. Accanto ad <code>avvia_server.bat</code> crea una cartella <code>server</code> ed estrai tutto lì, così da avere <code>server\FXServer.exe</code>. Poi riapri <code>avvia_server.bat</code>.</p>
 <h2>In alternativa, con txAdmin</h2><p>Qui non serve scaricare lo ZIP di NEXO: ci pensa txAdmin. Scarica il server come qui sopra, apri <code>FXServer.exe</code>, scegli <b>Remote URL Template</b> e incolla questo indirizzo:</p>
 <pre><code>https://raw.githubusercontent.com/Nexo-Framework/nexo-core/main/txadmin/recipe.yaml</code></pre>
@@ -249,7 +422,7 @@ pre{margin:0;overflow-x:auto;background:#04110d;color:#d6efe5;padding:52px 18px 
 <p>Dopo il caricamento entri nella stanza dei personaggi. La prima volta si apre subito il creatore.</p>
 <p>Puoi avere fino a tre personaggi. Soldi, statistiche, oggetti e aspetto appartengono al personaggio, non all'account. Un personaggio nuovo parte con 500 $ in contanti e 500 $ in banca.</p>
 <h2>Tasti</h2><table><thead><tr><th>Tasto</th><th>Cosa fa</th></tr></thead><tbody>
-<tr><td>F5</td><td>Scegli la modalità</td></tr><tr><td>F4</td><td>Full RP e Semi RP</td></tr><tr><td>F3</td><td>Telefono</td></tr><tr><td>TAB o F2</td><td>Inventario; in auto, nell'RP, anche il cruscotto</td></tr><tr><td>1-5</td><td>Usa l'oggetto in quel posto dell'inventario</td></tr><tr><td>E</td><td>Nell'RP: negozi, depositi, case e lavori</td></tr><tr><td>K</td><td>Nell'RP: baule, stando dietro all'auto</td></tr><tr><td>T</td><td>Chat; TAB cambia canale</td></tr><tr><td>ESC o P</td><td>Menu di pausa</td></tr><tr><td>F7</td><td>Mostra o nasconde l'HUD</td></tr><tr><td>F10</td><td>Pannello admin</td></tr><tr><td>Backspace</td><td>Nel Drift, rimette l'auto alla partenza</td></tr></tbody></table></article>
+<tr><td>F1</td><td>Guida della modalità in cui sei</td></tr><tr><td>F2 o TAB</td><td>Inventario; nelle modalità con le armi TAB apre la ruota</td></tr><tr><td>F3</td><td>Telefono</td></tr><tr><td>F4</td><td>Full RP e Semi RP</td></tr><tr><td>F5</td><td>Scegli la modalità</td></tr><tr><td>F6</td><td>Menu della modalità</td></tr><tr><td>F7</td><td>Sposta, ridimensiona o nasconde i pezzi dell'HUD</td></tr><tr><td>F9</td><td>App di NEXO, se nell'RP usi il telefono di un altro script</td></tr><tr><td>F10</td><td>Pannello admin</td></tr><tr><td>F11</td><td>Menu admin rapido</td></tr><tr><td>1-6</td><td>Usa l'oggetto nelle tasche</td></tr><tr><td>G</td><td>Tieni premuto: ruota rapida degli oggetti</td></tr><tr><td>E</td><td>Nell'RP: negozi, depositi, case e lavori</td></tr><tr><td>K</td><td>Nell'RP: baule, stando dietro all'auto</td></tr><tr><td>M</td><td>Mappa sul tablet</td></tr><tr><td>I</td><td>Prima persona</td></tr><tr><td>V</td><td>Con il telefono in mano: cambia visuale</td></tr><tr><td>Q</td><td>In auto: tocca per la radio, tieni per scegliere la stazione</td></tr><tr><td>Q / E</td><td>In Arena, mentre miri: sporgenza</td></tr><tr><td>Tasto sopra TAB</td><td>In Arena: riparo</td></tr><tr><td>Z</td><td>Nel PvP: allarga la minimappa</td></tr><tr><td>Shift</td><td>NOS, in Drift e iPower</td></tr><tr><td>X</td><td>Frizione, con il cambio manuale</td></tr><tr><td>Backspace</td><td>Nel Drift e nelle gare di moto rimette il mezzo a posto</td></tr><tr><td>T</td><td>Chat; TAB cambia canale</td></tr><tr><td>ESC</td><td>Menu di pausa</td></tr></tbody></table></article>
 
 <article lang="it" id="configurazione" data-g="Primi passi"><h1>Configurazione</h1>
 <p>Quasi tutto si cambia con file di testo, senza compilare. Dopo una modifica riavvia il server o la risorsa indicata.</p>
@@ -259,7 +432,7 @@ pre{margin:0;overflow-x:auto;background:#04110d;color:#d6efe5;padding:52px 18px 
 <tr><td><code>ench_lang</code></td><td>it</td><td>Lingua di tutto il server: <code>it</code> o <code>en</code>. Nel file la riga comincia con <code>setr</code></td></tr>
 <tr><td><code>ench_start_cash</code></td><td>500</td><td>Contanti di un personaggio nuovo</td></tr><tr><td><code>ench_start_bank</code></td><td>500</td><td>Soldi in banca di un personaggio nuovo</td></tr><tr><td><code>ench_garage_slots</code></td><td>4</td><td>Veicoli per personaggio</td></tr><tr><td><code>ench_resale_percent</code></td><td>60</td><td>Quanto torna indietro rivendendo un'auto, in percentuale</td></tr><tr><td><code>ench_food_minutes</code></td><td>90</td><td>Minuti per passare da sazio ad affamato</td></tr><tr><td><code>ench_jail_seconds</code></td><td>300</td><td>Durata predefinita di un arresto</td></tr><tr><td><code>ench_gun_license</code></td><td>no</td><td>Con <code>polizia</code>, solo la polizia compra armi</td></tr><tr><td><code>ench_wear</code></td><td>1</td><td>Usura delle armi: 0 spenta, 2 doppia</td></tr></tbody></table>
 <h2>Spostare un punto sulla mappa</h2><ol><li>In gioco vai nel posto giusto, premi F8 e scrivi <code>pos</code>.</li><li>Copia la riga nel file giusto.</li><li>Riavvia la risorsa, per esempio <code>restart ench_rp</code>.</li></ol>
-<h2>Spegnere una modalità</h2><p>Metti un cancelletto davanti alla sua riga in <code>server.cfg</code>.</p><pre><code># ensure ench_drift</code></pre>
+<h2>Spegnere una modalità</h2><p>Metti un cancelletto davanti alla sua riga in <code>server.cfg</code>. Le risorse che aggiungi tu si accendono invece in <code>moduli.cfg</code>, che gli aggiornamenti non toccano.</p><pre><code># ensure ench_drift</code></pre>
 <div class="note"><p><b>Attenzione al punto e virgola.</b> Nei file <code>.cfg</code> di FiveM quello che segue un punto e virgola viene eseguito anche dentro un commento.</p></div></article>
 
 <article lang="it" id="accessi" data-g="Primi passi"><h1>Accessi e sicurezza</h1>
@@ -319,7 +492,8 @@ grado = Capo giardiniere | 60 | 25 | nomina</code></pre>
 
 <article lang="it" id="modalita" data-g="Il gioco"><h1>Modalità PvP e livelli</h1>
 <p>Si scelgono con F5. Ogni modalità è una risorsa a parte e si può spegnere da sola.</p>
-<table><thead><tr><th>Modalità</th><th>Come si vince</th></tr></thead><tbody><tr><td>Arena</td><td>25 eliminazioni o il punteggio migliore dopo 10 minuti</td></tr><tr><td>Gungame</td><td>15 livelli, un'arma diversa per ognuno</td></tr><tr><td>Duello</td><td>Uno contro uno, primo a 3 round</td></tr><tr><td>Drift</td><td>Punti derapando, con record personale</td></tr><tr><td>Gang War</td><td>Due squadre si contendono tre zone</td></tr></tbody></table>
+<table><thead><tr><th>Modalità</th><th>Come si vince</th></tr></thead><tbody>
+<tr><td>Arena PvP</td><td>Tutti contro tutti: 25 eliminazioni o il punteggio migliore dopo 10 minuti</td></tr><tr><td>PvP Mappe</td><td>1v1, 2v2 o 3v3 con mappa e arma a scelta</td></tr><tr><td>PvP Squadre</td><td>3v3, 4v4 e 5v5, con mappe in rotazione</td></tr><tr><td>Gungame</td><td>15 livelli, un'arma diversa per ognuno</td></tr><tr><td>Duello</td><td>Uno contro uno, primo a 3 round</td></tr><tr><td>Gang War</td><td>Viola, Verdi e Rossi si contendono le zone</td></tr><tr><td>Drift</td><td>Punti derapando, con NOS e gare a checkpoint</td></tr><tr><td>Moto Sprint</td><td>Gare su strada, moto e pista a scelta</td></tr><tr><td>Moto Cross</td><td>Gare di cross a Redwood Lights</td></tr><tr><td>iPower</td><td>Sfide in auto con energia ed EMP, anche contro i bot</td></tr><tr><td>Aim Lab</td><td>Allenamento di mira da soli</td></tr><tr><td>Rush District</td><td>Rapina e porta il bottino al rifugio</td></tr><tr><td>Extraction</td><td>Saccheggia le casse e raggiungi l'uscita vivo</td></tr><tr><td>Battle Royale</td><td>Vince l'ultimo in piedi</td></tr><tr><td>Zombie</td><td>Ondate da superare insieme</td></tr><tr><td>Calcio</td><td>Partite da 1 contro 1 a 5 contro 5</td></tr><tr><td>GTA alle origini</td><td>Los Santos vista dall'alto</td></tr></tbody></table>
 <h2>Esperienza</h2><table><thead><tr><th>Azione</th><th>Punti</th></tr></thead><tbody><tr><td>Eliminazione</td><td>100, oppure 20 sulla stessa persona entro 5 minuti</td></tr><tr><td>Vittoria in Arena o Gungame</td><td>500</td></tr><tr><td>Duello vinto</td><td>300</td></tr><tr><td>Gang War vinta</td><td>400, più 150 per zona presa</td></tr><tr><td>Tempo nell'RP</td><td>50 ogni 10 minuti</td></tr><tr><td>Compito di lavoro</td><td>15</td></tr></tbody></table><p>Il livello massimo è 100. A ogni livello si ricevono 10 $ per il numero del livello.</p></article>
 
 <article lang="it" id="comandi" data-g="Gestire il server"><h1>Comandi e pannello admin</h1>
@@ -393,7 +567,7 @@ end)</code></pre>
 
 <article lang="it" id="architettura" data-g="Per chi sviluppa"><h1>Come è fatto NEXO</h1>
 <p>Il server decide, il client chiede e mostra. Soldi, oggetti, auto e distanze si controllano sempre sul server.</p>
-<table><thead><tr><th>Risorsa</th><th>Compito</th></tr></thead><tbody><tr><td><code>ench_core</code></td><td>Personaggi, soldi, oggetti, veicoli, case e salvataggi</td></tr><tr><td><code>ench_nui</code></td><td>Tutte le schermate, chat e pausa comprese</td></tr><tr><td><code>ench_loading</code></td><td>Schermata di caricamento</td></tr><tr><td><code>ench_rp</code>, <code>ench_jobs</code></td><td>Città e lavori</td></tr><tr><td><code>ench_arena</code>, <code>ench_gungame</code>, <code>ench_duel</code>, <code>ench_drift</code>, <code>ench_gangwar</code></td><td>Le modalità PvP</td></tr><tr><td><code>ench_bridge</code> e i tre ponti</td><td>Compatibilità con altri framework</td></tr></tbody></table>
+<table><thead><tr><th>Risorsa</th><th>Compito</th></tr></thead><tbody><tr><td><code>ench_core</code></td><td>Personaggi, soldi, oggetti, veicoli, case e salvataggi</td></tr><tr><td><code>ench_nui</code></td><td>Tutte le schermate, chat e pausa comprese</td></tr><tr><td><code>ench_loading</code></td><td>Schermata di caricamento</td></tr><tr><td><code>ench_rp</code>, <code>ench_jobs</code></td><td>Città e lavori</td></tr><tr><td><code>ench_arena</code>, <code>ench_pvp</code>, <code>ench_gangwar</code>, <code>ench_moto</code> e le altre</td><td>Le modalità, una risorsa ciascuna</td></tr><tr><td><code>nexo_telefono</code>, <code>nexo_mappa</code>, <code>nexo_zone</code>, <code>nexo_target</code> e altre</td><td>Telefono in mano, mappa sul tablet, zone verdi, interazioni</td></tr><tr><td><code>ench_bridge</code> e i tre ponti</td><td>Compatibilità con altri framework</td></tr></tbody></table>
 <h2>Le scelte principali</h2><ul><li><b>C# per la logica.</b> Le regole pure sono separate da FiveM, così si provano senza aprire il gioco.</li><li><b>React e Svelte per l'interfaccia.</b> C'è una sola pagina web aperta invece di molte.</li><li><b>Dati nel KVP di FiveM.</b> È l'archivio già incluso nel server, quindi non serve installare un database.</li><li><b>Formati con versione.</b> I salvataggi vecchi si leggono ancora dopo un aggiornamento.</li><li><b>Token tra le risorse.</b> Un giocatore non può imitare gli eventi interni del server.</li></ul></article>
 
 <article lang="it" id="versione-0-1" data-g="Il progetto"><h1>NEXO 0.1 Beta: cosa è stato fatto</h1>
@@ -415,8 +589,9 @@ end)</code></pre>
 <li><b>Per chi sviluppa</b><span>Guide, risorsa di esempio e tabella onesta delle compatibilità.</span></li></ol>
 <h2>Quanto è stato provato</h2><table><thead><tr><th>Prova</th><th>Esito</th></tr></thead><tbody><tr><td>Regole del gioco</td><td>117 su 117</td></tr><tr><td>Server simulato</td><td>414 su 414</td></tr><tr><td>Ponti con script finti</td><td>299 su 299</td></tr><tr><td>Database MariaDB vero</td><td>14 su 14</td></tr><tr><td>Carico simulato</td><td>40 e 60 giocatori finti, nessun errore</td></tr><tr><td>In gioco</td><td>Prima entrata il 25 dicembre 2026, nessun problema rilevato; collaudo completo da fare</td></tr></tbody></table><p>Il carico simulato misura solo il lavoro del server, non la rete né la grafica.</p></article>
 
-<article lang="it" id="correzioni" data-g="Il progetto"><h1>Correzioni e migliorie</h1>
-<p>Ogni correzione si scrive qui, con quello che succedeva e quello che succede ora.</p>
+<article lang="it" id="correzioni" data-g="Il progetto"><h1>Novità e correzioni</h1>
+<p>Cosa cambia a ogni versione, dalla più recente.</p>
+<h2>Nexo Core Legacy 0.2.0 Beta, 31 dicembre 2026</h2><ul><li><b>Modalità:</b> da 7 a 19. Arrivano PvP Mappe, PvP Squadre, Moto Sprint, Moto Cross, iPower, Aim Lab, Rush District, Extraction, Battle Royale, Zombie, Calcio e GTA alle origini.</li><li><b>Grafica nuova:</b> ogni modalità ha il suo aspetto, con menu, notifiche e tachimetri rifatti.</li><li><b>Personaggio:</b> 567 tatuaggi, punti del viso da trascinare e più dettagli di pelle e corpo.</li><li><b>Telefono in mano:</b> il personaggio lo tiene davvero, con le app sullo schermo, GPS, fotocamera e torcia.</li><li><b>Mappa e HUD:</b> mappa sul tablet con M, pezzi dell'HUD da spostare con F7.</li><li><b>Guida:</b> cambio manuale, frizione, NOS e gare a checkpoint.</li><li><b>Zone verdi:</b> niente armi in ospedale e nei luoghi scelti.</li><li><b>Radio in auto:</b> l'elenco è vuoto, le stazioni le aggiunge chi gestisce il server.</li></ul><p>Molte di queste novità vanno ancora provate in gioco con più persone. Il dettaglio è nel <a href="https://github.com/Nexo-Framework/nexo-core/blob/main/docs/CHANGELOG.md">changelog su GitHub</a>.</p>
 <h2>NEXO 0.1.1 Beta, 26 dicembre 2026</h2><ul><li><b>Server FiveM:</b> al primo avvio si scarica da solo dal sito ufficiale.</li><li><b>Chiave:</b> la chiede la finestra e la salva, senza file da modificare.</li><li><b>Cartella incompleta:</b> la finestra lo dice subito e spiega cosa fare.</li></ul>
 <h2>Migliorie dopo la prima prova</h2><p>La prima entrata in gioco, il 25 dicembre 2026, non ha mostrato problemi. Queste migliorie sono dello stesso giorno e vanno ancora provate in gioco.</p>
 <ul><li><b>Inglese:</b> tutto il server si può usare in italiano o in inglese.</li><li><b>Guida con F1:</b> elenca le funzioni, dice dove trovarle e permette di segnare cosa funziona e cosa no.</li><li><b>Creatore del personaggio:</b> viso, vestiti e accessori a caso, con la possibilità di tornare indietro.</li></ul>
@@ -435,7 +610,7 @@ end)</code></pre>
 <tr><td>Avvio</td><td>La console mostrava avvisi inutili</td><td>Avvio pulito nelle prove</td></tr></tbody></table></article>
 
 <article lang="it" id="roadmap" data-g="Il progetto"><h1>Verso la 1.0</h1>
-<p>Oggi NEXO è alla 0.1.1 Beta. Diventa 1.0, la prima ufficiale, quando tutti i moduli sono inseriti e confermati in gioco.</p>
+<p>Oggi Nexo Legacy è alla 0.2.0 Beta. Diventa 1.0, la prima ufficiale, quando tutti i moduli sono inseriti e confermati in gioco.</p>
 <h2>Cosa c'è già e cosa manca</h2>
 <table class="stack"><thead><tr><th>Parte</th><th>C'è già</th><th>Manca</th></tr></thead><tbody>
 <tr><td>Personaggi</td><td>Creatore, soldi, inventario, livelli</td><td>Niente in programma</td></tr>
@@ -448,9 +623,9 @@ end)</code></pre>
 <tr><td>Lingue</td><td>Italiano e inglese in tutto il server</td><td>Provare l'inglese in gioco</td></tr>
 <tr><td>Installazione</td><td>A mano o con txAdmin, più la guida per l'agente IA</td><td>Confermarla su un computer nuovo</td></tr></tbody></table>
 <p>«C'è già» vuol dire scritto e superato dalle prove automatiche. In gioco ogni parte va ancora confermata, una per una. L'elenco di ciò che manca può cambiare.</p>
-<h2>Come funzionano i numeri</h2><ol class="steps"><li><b>0.1.1 Beta</b><span>Quella di oggi. Una correzione piccola diventa 0.1.2, 0.1.3 e così via.</span></li><li><b>0.2, 0.3...</b><span>Un numero nuovo per ogni gruppo di moduli o novità.</span></li><li><b>1.0</b><span>Tutti i moduli inseriti e confermati in gioco.</span></li></ol>
+<h2>Come funzionano i numeri</h2><ol class="steps"><li><b>0.2.0 Beta</b><span>Quella di oggi. Una correzione piccola diventa 0.2.1, 0.2.2 e così via.</span></li><li><b>0.3, 0.4...</b><span>Un numero nuovo per ogni gruppo di moduli o novità.</span></li><li><b>1.0</b><span>Tutti i moduli inseriti e confermati in gioco.</span></li></ol>
 <h2>Il download è aperto</h2><p>Dal 26 dicembre 2026 la Beta si scarica da <a data-ext="github">GitHub</a>, con licenza GPL-3.0. Di fabbrica entra solo il computer di chi la prova. La prova completa in gioco è ancora da finire.</p>
-<h2>Dopo la 1.0</h2><p>Il supporto a FiveM Enhanced.</p>
+<h2>E GTA V Enhanced?</h2><p>È un progetto separato, <a href="#nexo-enhanced">Nexo Enhanced</a>, in sviluppo.</p>
 <h2>Cosa permette la GPL-3.0</h2><p>Il core è gratis: chiunque può usarlo, studiarlo e modificarlo. Chi distribuisce una versione modificata deve condividerne il codice con la stessa licenza.</p></article>
 
 <article id="installation" lang="en" data-g="Getting started"><h1>Installation</h1>
@@ -465,10 +640,10 @@ end)</code></pre>
 <li>Press Enter: it downloads the FiveM server from the official Cfx.re website, about 45 MB, and puts it in the right place.</li>
 <li>When it asks for the key, press Enter: the Cfx.re website opens. Sign in, name your server and press <b>Generate Key</b>. Then open the server you just created and press <b>Copy Key</b>.</li>
 <li>Go back to the window and press Enter. The key is saved for you and the server starts.</li>
-<li>Keep the window open and open the <b>NEXO Legacy - FiveM</b> icon on the Desktop: it starts FiveM and joins the server. Or open FiveM, press F8 and type:</li></ol>
+<li>Keep the window open and open <b>NEXO Core Legacy - FiveM</b> in the server folder: it starts FiveM and joins the server. Or open FiveM, press F8 and type:</li></ol>
 <pre><code>connect 127.0.0.1</code></pre>
 <p>From then on, just open <code>avvia_server.bat</code>. To change the key, open <code>cambia_chiave.bat</code>.</p>
-<h2>Desktop icons</h2><p>To create them, open <code>avvia_server.bat</code> once: nothing else is needed.</p><ul><li><b>Start NEXO server</b> (<b>Avvia server NEXO</b> in Italian) starts the server.</li><li><b>NEXO Legacy - FiveM</b> opens FiveM and joins the server. It appears only if FiveM is installed: if you install it later, open <code>avvia_server.bat</code> again.</li></ul><p>If you move the folder or delete the icons, open <code>avvia_server.bat</code> again and they are fixed.</p>
+<h2>The icons</h2><p>To create them, open <code>avvia_server.bat</code> once: nothing else is needed.</p><ul><li><b>Start Nexo Core Legacy</b> (<b>Avvia Nexo Core Legacy</b> in Italian), on the Desktop, starts the server. If you delete it, it doesn't come back: open <code>prepara_server.bat</code> to get it again.</li><li><b>NEXO Core Legacy - FiveM</b>, in the server folder, opens FiveM and joins the server. It appears only if FiveM is installed: if you install it later, open <code>avvia_server.bat</code> again.</li></ul>
 <h2>If the automatic download fails</h2><p>Get the server from the <a href="https://docs.fivem.net/docs/server-download/">official page</a>: FiveM/RedM, Windows, Recommended. Next to <code>avvia_server.bat</code>, create a folder called <code>server</code> and extract everything there, so that <code>server\FXServer.exe</code> exists. Then open <code>avvia_server.bat</code> again.</p>
 <h2>Or use txAdmin</h2><p>No need to download the NEXO ZIP here: txAdmin does it for you. Download the server as above, open <code>FXServer.exe</code>, choose <b>Remote URL Template</b> and paste this address:</p>
 <pre><code>https://raw.githubusercontent.com/Nexo-Framework/nexo-core/main/txadmin/recipe.yaml</code></pre>
@@ -480,7 +655,7 @@ end)</code></pre>
 <p>After loading you enter the character room. The first time, the creator opens right away.</p>
 <p>You can have up to three characters. Money, stats, items and appearance belong to the character, not to the account. A new character starts with $500 in cash and $500 in the bank.</p>
 <h2>Controls</h2><table><thead><tr><th>Key</th><th>What it does</th></tr></thead><tbody>
-<tr><td>F5</td><td>Choose a game mode</td></tr><tr><td>F4</td><td>Full RP and Semi RP</td></tr><tr><td>F3</td><td>Phone</td></tr><tr><td>TAB or F2</td><td>Inventory; in a car, in RP, the glovebox too</td></tr><tr><td>1-5</td><td>Use the item in that inventory slot</td></tr><tr><td>E</td><td>In RP: shops, storage, houses and jobs</td></tr><tr><td>K</td><td>In RP: trunk, standing behind the car</td></tr><tr><td>T</td><td>Chat; TAB switches channel</td></tr><tr><td>ESC or P</td><td>Pause menu</td></tr><tr><td>F7</td><td>Show or hide the HUD</td></tr><tr><td>F10</td><td>Admin panel</td></tr><tr><td>Backspace</td><td>In Drift, puts the car back at the start</td></tr></tbody></table></article>
+<tr><td>F1</td><td>Guide for the mode you are in</td></tr><tr><td>F2 or TAB</td><td>Inventory; in modes with weapons TAB opens the wheel</td></tr><tr><td>F3</td><td>Phone</td></tr><tr><td>F4</td><td>Full RP and Semi RP</td></tr><tr><td>F5</td><td>Choose a game mode</td></tr><tr><td>F6</td><td>Mode menu</td></tr><tr><td>F7</td><td>Move, resize or hide parts of the HUD</td></tr><tr><td>F9</td><td>NEXO apps, if you use another script's phone in RP</td></tr><tr><td>F10</td><td>Admin panel</td></tr><tr><td>F11</td><td>Quick admin menu</td></tr><tr><td>1-6</td><td>Use the item in your pockets</td></tr><tr><td>G</td><td>Hold: quick item wheel</td></tr><tr><td>E</td><td>In RP: shops, storage, houses and jobs</td></tr><tr><td>K</td><td>In RP: trunk, standing behind the car</td></tr><tr><td>M</td><td>Map on the tablet</td></tr><tr><td>I</td><td>First person</td></tr><tr><td>V</td><td>With the phone in hand: change view</td></tr><tr><td>Q</td><td>In a car: tap for the radio, hold to pick a station</td></tr><tr><td>Q / E</td><td>In Arena, while aiming: lean</td></tr><tr><td>Key above TAB</td><td>In Arena: cover</td></tr><tr><td>Z</td><td>In PvP: zoom the minimap out</td></tr><tr><td>Shift</td><td>NOS, in Drift and iPower</td></tr><tr><td>X</td><td>Clutch, with manual gears</td></tr><tr><td>Backspace</td><td>In Drift and motorbike races, puts your vehicle back</td></tr><tr><td>T</td><td>Chat; TAB changes channel</td></tr><tr><td>ESC</td><td>Pause menu</td></tr></tbody></table></article>
 
 <article id="configuration" lang="en" data-g="Getting started"><h1>Configuration</h1>
 <p>Almost everything is changed with text files, without compiling. After a change, restart the server or the resource involved.</p>
@@ -550,7 +725,8 @@ grado = Head gardener | 60 | 25 | nomina</code></pre>
 
 <article id="modes" lang="en" data-g="The game"><h1>PvP modes and levels</h1>
 <p>Choose one with F5. Each mode is a separate resource and can be turned off on its own.</p>
-<table><thead><tr><th>Mode</th><th>How to win</th></tr></thead><tbody><tr><td>Arena</td><td>25 kills, or the best score after 10 minutes</td></tr><tr><td>Gungame</td><td>15 levels, a different weapon for each</td></tr><tr><td>Duel</td><td>One on one, first to 3 rounds</td></tr><tr><td>Drift</td><td>Points for drifting, with a personal record</td></tr><tr><td>Gang War</td><td>Two teams fight over three zones</td></tr></tbody></table>
+<table><thead><tr><th>Mode</th><th>How to win</th></tr></thead><tbody>
+<tr><td>Arena PvP</td><td>Free for all: 25 kills or the best score after 10 minutes</td></tr><tr><td>PvP Maps</td><td>1v1, 2v2 or 3v3 with a map and weapon of your choice</td></tr><tr><td>PvP Teams</td><td>3v3, 4v4 and 5v5, with rotating maps</td></tr><tr><td>Gungame</td><td>15 levels, a different weapon for each</td></tr><tr><td>Duel</td><td>One on one, first to 3 rounds</td></tr><tr><td>Gang War</td><td>Purple, Green and Red fight for the zones</td></tr><tr><td>Drift</td><td>Points for drifting, with NOS and checkpoint races</td></tr><tr><td>Moto Sprint</td><td>Road races, choose the bike and the track</td></tr><tr><td>Moto Cross</td><td>Motocross races at Redwood Lights</td></tr><tr><td>iPower</td><td>Car challenges with energy and EMP, bots included</td></tr><tr><td>Aim Lab</td><td>Solo aim training</td></tr><tr><td>Rush District</td><td>Rob and bring the loot to the hideout</td></tr><tr><td>Extraction</td><td>Loot the crates and reach the exit alive</td></tr><tr><td>Battle Royale</td><td>The last one standing wins</td></tr><tr><td>Zombie</td><td>Waves to survive together</td></tr><tr><td>Football</td><td>Matches from 1v1 to 5v5</td></tr><tr><td>Top-down GTA</td><td>Los Santos seen from above</td></tr></tbody></table>
 <h2>Experience</h2><table><thead><tr><th>Action</th><th>Points</th></tr></thead><tbody><tr><td>Kill</td><td>100, or 20 on the same person within 5 minutes</td></tr><tr><td>Arena or Gungame win</td><td>500</td></tr><tr><td>Duel win</td><td>300</td></tr><tr><td>Gang War win</td><td>400, plus 150 per captured zone</td></tr><tr><td>Time in RP</td><td>50 every 10 minutes</td></tr><tr><td>Job task</td><td>15</td></tr></tbody></table><p>The maximum level is 100. At every level you receive $10 times the level number.</p></article>
 
 <article id="commands" lang="en" data-g="Running the server"><h1>Commands and admin panel</h1>
@@ -625,7 +801,7 @@ end)</code></pre>
 
 <article id="architecture" lang="en" data-g="For developers"><h1>How NEXO is built</h1>
 <p>The server decides, the client asks and displays. Money, items, cars and distances are always checked on the server.</p>
-<table><thead><tr><th>Resource</th><th>Role</th></tr></thead><tbody><tr><td><code>ench_core</code></td><td>Characters, money, items, vehicles, houses and saves</td></tr><tr><td><code>ench_nui</code></td><td>Every screen, chat and pause menu included</td></tr><tr><td><code>ench_loading</code></td><td>Loading screen</td></tr><tr><td><code>ench_rp</code>, <code>ench_jobs</code></td><td>City and jobs</td></tr><tr><td><code>ench_arena</code>, <code>ench_gungame</code>, <code>ench_duel</code>, <code>ench_drift</code>, <code>ench_gangwar</code></td><td>The PvP modes</td></tr><tr><td><code>ench_bridge</code> and the three bridges</td><td>Compatibility with other frameworks</td></tr></tbody></table>
+<table><thead><tr><th>Resource</th><th>Role</th></tr></thead><tbody><tr><td><code>ench_core</code></td><td>Characters, money, items, vehicles, houses and saves</td></tr><tr><td><code>ench_nui</code></td><td>Every screen, chat and pause menu included</td></tr><tr><td><code>ench_loading</code></td><td>Loading screen</td></tr><tr><td><code>ench_rp</code>, <code>ench_jobs</code></td><td>City and jobs</td></tr><tr><td><code>ench_arena</code>, <code>ench_pvp</code>, <code>ench_gangwar</code>, <code>ench_moto</code> and the others</td><td>The modes, one resource each</td></tr><tr><td><code>nexo_telefono</code>, <code>nexo_mappa</code>, <code>nexo_zone</code>, <code>nexo_target</code> and more</td><td>Phone in hand, map on the tablet, safe zones, interactions</td></tr><tr><td><code>ench_bridge</code> and the three bridges</td><td>Compatibility with other frameworks</td></tr></tbody></table>
 <h2>The main choices</h2><ul><li><b>C# for the logic.</b> Pure rules are separate from FiveM, so they can be tested without opening the game.</li><li><b>React and Svelte for the interface.</b> There is one open web page instead of many.</li><li><b>Data in FiveM's KVP.</b> It is the storage already built into the server, so there is no database to install.</li><li><b>Versioned formats.</b> Old saves can still be read after an update.</li><li><b>Tokens between resources.</b> A player cannot fake the server's internal events.</li></ul></article>
 
 <article id="version-0-1" lang="en" data-g="The project"><h1>NEXO 0.1 Beta: what has been done</h1>
@@ -647,8 +823,9 @@ end)</code></pre>
 <li><b>For developers</b><span>Guides, a sample resource and an honest compatibility table.</span></li></ol>
 <h2>How much has been tested</h2><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>Game rules</td><td>117 of 117</td></tr><tr><td>Simulated server</td><td>414 of 414</td></tr><tr><td>Bridges with mock scripts</td><td>299 of 299</td></tr><tr><td>Real MariaDB database</td><td>14 of 14</td></tr><tr><td>Simulated load</td><td>40 and 60 fake players, no errors</td></tr><tr><td>In game</td><td>First session on 25 December 2026, no problems found; full testing still to be done</td></tr></tbody></table><p>The simulated load only measures the server's work, not the network or the graphics.</p></article>
 
-<article id="fixes" lang="en" data-g="The project"><h1>Fixes and improvements</h1>
-<p>Every fix is written here, with what used to happen and what happens now.</p>
+<article id="fixes" lang="en" data-g="The project"><h1>What's new and fixes</h1>
+<p>What changes in each version, newest first.</p>
+<h2>Nexo Core Legacy 0.2.0 Beta, 31 December 2026</h2><ul><li><b>Modes:</b> from 7 to 19. New ones: PvP Maps, PvP Teams, Moto Sprint, Moto Cross, iPower, Aim Lab, Rush District, Extraction, Battle Royale, Zombie, Football and top-down GTA.</li><li><b>New look:</b> each mode has its own style, with redesigned menus, notifications and speedometers.</li><li><b>Character:</b> 567 tattoos, face points to drag and more skin and body details.</li><li><b>Phone in hand:</b> your character really holds it, with the apps on its screen, GPS, camera and torch.</li><li><b>Map and HUD:</b> map on the tablet with M, HUD parts you can move with F7.</li><li><b>Driving:</b> manual gears, clutch, NOS and checkpoint races.</li><li><b>Safe zones:</b> no weapons in the hospital and in the places you choose.</li><li><b>Car radio:</b> the list is empty, the server owner adds the stations.</li></ul><p>Many of these still need in-game testing with several players. Full details are in the <a href="https://github.com/Nexo-Framework/nexo-core/blob/main/docs/CHANGELOG.md">changelog on GitHub</a>.</p>
 <h2>NEXO 0.1.1 Beta, 26 December 2026</h2><ul><li><b>FiveM server:</b> on first start it downloads itself from the official website.</li><li><b>Key:</b> the window asks for it and saves it, with no files to edit.</li><li><b>Incomplete folder:</b> the window says so right away and explains what to do.</li></ul>
 <h2>Improvements after the first session</h2><p>The first in-game session, on 25 December 2026, turned up no problems. These improvements date from the same day and still have to be tested in game.</p>
 <ul><li><b>English:</b> the whole server can be used in Italian or in English.</li><li><b>F1 guide:</b> it lists the features, says where to find them and lets you mark what works and what doesn't.</li><li><b>Character creator:</b> random face, clothes and accessories, with the option to go back.</li></ul>
@@ -667,7 +844,7 @@ end)</code></pre>
 <tr><td>Startup</td><td>The console showed needless warnings</td><td>Clean startup in tests</td></tr></tbody></table></article>
 
 <article id="roadmap-en" lang="en" data-g="The project"><h1>The road to 1.0</h1>
-<p>Today NEXO is at 0.1.1 Beta. It becomes 1.0, the first official release, once every module is in and confirmed in game.</p>
+<p>Today Nexo Legacy is at 0.2.0 Beta. It becomes 1.0, the first official release, once every module is in and confirmed in game.</p>
 <h2>What's there and what's missing</h2>
 <table class="stack"><thead><tr><th>Area</th><th>Already there</th><th>Still missing</th></tr></thead><tbody>
 <tr><td>Characters</td><td>Creator, money, inventory, levels</td><td>Nothing planned</td></tr>
@@ -680,17 +857,17 @@ end)</code></pre>
 <tr><td>Languages</td><td>Italian and English across the whole server</td><td>Testing English in game</td></tr>
 <tr><td>Installation</td><td>Manual or with txAdmin, plus a guide for AI agents</td><td>Confirming it on a new computer</td></tr></tbody></table>
 <p>"Already there" means written and passed by the automated tests. In game, each part still needs to be confirmed one by one. The list of what's missing can change.</p>
-<h2>How the numbers work</h2><ol class="steps"><li><b>0.1.1 Beta</b><span>Today's version. Small fixes become 0.1.2, 0.1.3 and so on.</span></li><li><b>0.2, 0.3...</b><span>A new number for each group of modules or features.</span></li><li><b>1.0</b><span>All modules in and confirmed in game.</span></li></ol>
+<h2>How the numbers work</h2><ol class="steps"><li><b>0.2.0 Beta</b><span>Today's version. Small fixes become 0.2.1, 0.2.2 and so on.</span></li><li><b>0.3, 0.4...</b><span>A new number for each group of modules or features.</span></li><li><b>1.0</b><span>All modules in and confirmed in game.</span></li></ol>
 <h2>The download is open</h2><p>Since 26 December 2026 you can download the Beta from <a data-ext="github">GitHub</a>, under the GPL-3.0 license. By default only the computer of whoever is trying it can join. Full in-game testing still has to be completed.</p>
-<h2>After 1.0</h2><p>Support for FiveM Enhanced.</p>
+<h2>What about GTA V Enhanced?</h2><p>It is a separate project, <a href="#nexo-enhanced-en">Nexo Enhanced</a>, in development.</p>
 <h2>What GPL-3.0 allows</h2><p>The core is free: anyone can use, study and modify it. Whoever distributes a modified version must share its code under the same license.</p></article>
 
 </div></div>
 
-<footer data-l="it"><div class="in join"><p>Hai una domanda o un'idea? Vieni a parlarne.</p><div><a data-ext="discord">Entra nel Discord</a><a data-ext="github">GitHub</a><a data-ext="youtube">YouTube</a><a data-ext="tiktok">TikTok</a></div></div><div class="in"><div><svg viewBox="0 -.2 37 10.4" fill="#34d399" role="img" aria-label="NEXO"><use href="#nexo"/></svg><br>Framework per FiveM Legacy, in beta.<br>Progetto indipendente, non affiliato a Cfx.re o Rockstar Games.<br>Le schermate vengono dall'anteprima dell'interfaccia, con dati di esempio.</div>
-<div><a href="#installazione">Installazione</a><a href="#script">Usare NEXO da uno script</a></div><div><a href="#versione-0-1">Versione 0.1 Beta</a><a href="#correzioni">Correzioni</a><a href="#roadmap">Verso la 1.0</a></div></div></footer>
-<footer data-l="en" lang="en" hidden><div class="in join"><p>Got a question or an idea? Come and talk about it.</p><div><a data-ext="discord">Join the Discord</a><a data-ext="github">GitHub</a><a data-ext="youtube">YouTube</a><a data-ext="tiktok">TikTok</a></div></div><div class="in"><div><svg viewBox="0 -.2 37 10.4" fill="#34d399" role="img" aria-label="NEXO"><use href="#nexo"/></svg><br>A framework for FiveM Legacy, in beta.<br>Independent project, not affiliated with Cfx.re or Rockstar Games.<br>Screenshots come from the interface preview, with sample data. They show the Italian interface.</div>
-<div><a href="#installation">Installation</a><a href="#scripts">Using NEXO from a script</a></div><div><a href="#version-0-1">Version 0.1 Beta</a><a href="#fixes">Fixes and improvements</a><a href="#roadmap-en">Road to 1.0</a></div></div></footer>
+<footer data-l="it"><div class="in join"><p>Hai una domanda o un'idea? Vieni a parlarne.</p><div><a data-ext="discord">Entra nel Discord</a><a data-ext="github">GitHub</a><a data-ext="youtube">YouTube</a><a data-ext="tiktok">TikTok</a></div></div><div class="in"><div><svg viewBox="0 -.2 37 10.4" fill="#34d399" role="img" aria-label="NEXO"><use href="#nexo"/></svg><br>Nexo 6, Nexo Enhanced e Nexo Legacy.<br>Progetto indipendente, non affiliato a Rockstar Games, Take-Two Interactive o Cfx.re.<br>Le schermate vengono dall'anteprima dell'interfaccia, con dati di esempio.</div>
+<div><a href="#inizio">Nexo 6</a><a href="#nexo-enhanced">Nexo Enhanced</a><a href="#nexo-legacy">Nexo Legacy</a></div><div><a href="#installazione">Installazione</a><a href="#correzioni">Novità e correzioni</a><a href="#roadmap">Verso la 1.0</a></div></div></footer>
+<footer data-l="en" lang="en" hidden><div class="in join"><p>Got a question or an idea? Come and talk about it.</p><div><a data-ext="discord">Join the Discord</a><a data-ext="github">GitHub</a><a data-ext="youtube">YouTube</a><a data-ext="tiktok">TikTok</a></div></div><div class="in"><div><svg viewBox="0 -.2 37 10.4" fill="#34d399" role="img" aria-label="NEXO"><use href="#nexo"/></svg><br>Nexo 6, Nexo Enhanced and Nexo Legacy.<br>Independent project, not affiliated with Rockstar Games, Take-Two Interactive or Cfx.re.<br>Screenshots come from the interface preview, with sample data. They show the Italian interface.</div>
+<div><a href="#home">Nexo 6</a><a href="#nexo-enhanced-en">Nexo Enhanced</a><a href="#nexo-legacy-en">Nexo Legacy</a></div><div><a href="#installation">Installation</a><a href="#fixes">What's new and fixes</a><a href="#roadmap-en">Road to 1.0</a></div></div></footer>
 
 <script>
 {
@@ -699,7 +876,7 @@ const LINK={zip:'https://github.com/Nexo-Framework/nexo-core/archive/refs/heads/
 for(const a of document.querySelectorAll('[data-ext]')){const u=LINK[a.dataset.ext];if(u){a.href=u;a.target='_blank';a.rel='noopener'}else a.append(' ',document.createElement('small'))}
 // Le pagine italiane e inglesi sono nello stesso ordine: la numero 3 in italiano corrisponde alla numero 3 in inglese.
 const $=s=>document.querySelector(s),all=[...document.querySelectorAll('article')],by={it:all.filter(p=>p.lang==='it'),en:all.filter(p=>p.lang==='en')};
-const homes={it:$('#inizio'),en:$('#home')},docs=$('#docs'),indice=$('#indice'),cerca=$('#cerca'),menu=$('#menu'),lingua=$('#lingua');
+const mains=[...document.querySelectorAll('main')],hm={it:mains.filter(m=>m.lang==='it'),en:mains.filter(m=>m.lang==='en')},docs=$('#docs'),indice=$('#indice'),cerca=$('#cerca'),menu=$('#menu'),lingua=$('#lingua');
 const T={it:{apri:"Apri o chiudi l'indice",cerca:'Cerca nelle guide',vuoto:'Nessuna guida trovata. Prova una parola più breve.',copia:'Copia',fatto:'Copiato',no:'Seleziona il testo',vicine:'Pagine vicine',manca:'manca il link'},
  en:{apri:'Open or close the index',cerca:'Search the docs',vuoto:'No page found. Try a shorter word.',copia:'Copy',fatto:'Copied',no:'Select the text',vicine:'Nearby pages',manca:'link missing'}};
 let L='it';
@@ -716,14 +893,13 @@ for(const l of ['it','en'])by[l].forEach((p,i)=>{const n=document.createElement(
 for(const pre of document.querySelectorAll('pre')){const w=T[pre.closest('[lang]').lang],d=document.createElement('div'),b=document.createElement('button');d.className='code';b.type='button';b.textContent=w.copia;pre.replaceWith(d);d.append(pre,b);
  b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent=w.fatto}catch{b.textContent=w.no}setTimeout(()=>b.textContent=w.copia,1800)})}
 for(const t of document.querySelectorAll('.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}
-function show(first){const id=location.hash.slice(1),p=all.find(x=>x.id===id),was=L;L=p?p.lang:id==='home'?'en':'it';const o=L==='it'?'en':'it';
- document.documentElement.lang=L;if(was!==L)cerca.value='';
- for(const l in homes)homes[l].hidden=!!p||l!==L;docs.hidden=!p;all.forEach(x=>x.hidden=x!==p);
+function show(first){const id=location.hash.slice(1),p=all.find(x=>x.id===id),was=L,m=p?null:mains.find(x=>x.id===id)||hm.it[2];L=(p||m).lang;const o=L==='it'?'en':'it',t=p?'leg':m.dataset.t;
+ document.documentElement.lang=L;document.body.dataset.t=t;if(was!==L)cerca.value='';
+ mains.forEach(x=>x.hidden=x!==m);docs.hidden=!p;all.forEach(x=>x.hidden=x!==p);
  document.querySelectorAll('a[data-l],.draft,footer').forEach(e=>e.hidden=e.dataset.l!==L);
- document.querySelectorAll('[data-ext] small').forEach(s=>s.textContent=T[L].manca);$('#apri').textContent=T[L].apri;$('#etichetta').textContent=T[L].cerca;$('#logo').hash=homes[L].id;
- lingua.hash=p?by[o][by[L].indexOf(p)].id:homes[o].id;lingua.textContent=o==='en'?'English':'Italiano';lingua.lang=lingua.hreflang=o;
- const last=by[L].slice(-3);
- document.querySelectorAll('header a[data-l]').forEach(a=>{const on=a.hash.slice(1)===id||('docs' in a.dataset&&p&&!last.includes(p));on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ document.querySelectorAll('[data-ext] small').forEach(s=>s.textContent=T[L].manca);$('#apri').textContent=T[L].apri;$('#etichetta').textContent=T[L].cerca;$('#logo').hash=hm[L][2].id;
+ lingua.hash=p?by[o][by[L].indexOf(p)].id:hm[o][hm[L].indexOf(m)].id;lingua.textContent=o==='en'?'English':'Italiano';lingua.lang=lingua.hreflang=o;
+ document.querySelectorAll('header a[data-l]').forEach(a=>{const on=p?'docs' in a.dataset:a.dataset.p===t;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  menu.open=false;list();if(!first||p)scrollTo(0,0)}
 cerca.addEventListener('input',list);addEventListener('hashchange',()=>show());show(true);
 }
